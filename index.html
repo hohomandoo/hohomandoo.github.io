@@ -98,20 +98,18 @@
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: 14px;
-    padding: 8px 6px;
+    padding: 9px 4px;
     text-align: center;
     cursor: pointer;
     transition: all 0.18s ease;
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 700;
     color: var(--muted);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
   }
   .tab .ico {
-    font-size: 14px;
+    display: block;
+    font-size: 16px;
+    margin-bottom: 2px;
   }
   .tab.active {
     background: var(--accent);
@@ -289,7 +287,7 @@
     box-shadow: 0 4px 14px rgba(74, 53, 35, 0.05);
   }
   .list-card h3 {
-    margin: 0 0 6px;
+    margin: 0 0 8px;
     font-size: 15px;
     display: flex;
     align-items: center;
@@ -304,60 +302,83 @@
     margin: 6px 0 0;
     padding-left: 18px;
   }
-  .form-row {
-    display: flex;
+  .form-group {
+    margin-bottom: 10px;
+  }
+  .form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .seg {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     gap: 6px;
-    margin-top: 8px;
   }
-  .form-row select, .form-row input {
-    background: var(--card-soft);
+  .seg button {
     border: 1px solid var(--border);
+    background: var(--card-soft);
     border-radius: 10px;
-    padding: 8px 10px;
-    font-size: 13px;
-    color: var(--text);
-    font-family: inherit;
-  }
-  .form-row input { flex: 1; min-width: 0; }
-  .btn-add {
-    background: var(--accent);
-    color: #FFFDF9;
-    border: none;
-    border-radius: 10px;
-    padding: 8px 12px;
+    padding: 8px;
     font-size: 13px;
     font-weight: 700;
+    color: var(--muted);
     cursor: pointer;
-    white-space: nowrap;
+  }
+  .seg button.active {
+    background: var(--accent);
+    color: #FFF;
+    border-color: var(--accent);
+  }
+  input[type="text"], input[type="date"], textarea {
+    width: 100%;
+    border: 1px solid var(--border);
+    background: #FFF;
+    border-radius: 10px;
+    padding: 9px 11px;
+    font-size: 13.5px;
+    font-family: inherit;
+    color: var(--text);
+  }
+  .btn-save {
+    width: 100%;
+    border: none;
+    background: var(--accent);
+    color: #FFF;
+    border-radius: 12px;
+    padding: 11px;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
   }
   .log-item {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
     gap: 8px;
-    padding: 8px 0;
+    padding: 9px 0;
     border-top: 1px solid #F0E9DC;
-    font-size: 13px;
   }
-  .log-item:first-child { border-top: none; }
+  .log-item:first-child { border-top: none; padding-top: 2px; }
   .log-tag {
     display: inline-block;
     font-size: 11px;
     font-weight: 700;
     padding: 2px 7px;
     border-radius: 999px;
-    margin-right: 6px;
-    background: var(--accent-soft);
-    color: var(--accent);
+    margin-right: 5px;
   }
-  .log-tag.workout {
-    background: #E6F0FA;
-    color: #2162A6;
-  }
-  .log-time {
-    font-size: 11px;
-    color: var(--muted);
-    white-space: nowrap;
+  .tag-diet { background: #E8F7F0; color: #1F9D68; }
+  .tag-workout { background: #EFE4D4; color: #7A4E2D; }
+  .log-del {
+    border: none;
+    background: none;
+    color: #A89A8B;
+    font-size: 12px;
+    cursor: pointer;
+    padding: 2px 6px;
   }
   .hidden { display: none; }
   .footer-note {
@@ -386,21 +407,21 @@
     <div class="tab" data-tab="meeting"><span class="ico">💬</span>회의실</div>
     <div class="tab" data-tab="tasks"><span class="ico">📋</span>작업실</div>
     <div class="tab" data-tab="stats"><span class="ico">📊</span>비서현황</div>
-    <div class="tab" data-tab="care"><span class="ico">🏃</span>자기관리</div>
+    <div class="tab" data-tab="selfcare"><span class="ico">💪</span>자기관리</div>
     <div class="tab" data-tab="memo"><span class="ico">📝</span>메모</div>
   </div>
 
   <div id="view-map">
     <div class="hero">
       <div class="hero-badge">👑 남현 비서실 본부</div>
-      <h2>대표님, 5개 파트가 대기 중이에요</h2>
+      <h2>대표님, 6개 파트가 대기 중이에요</h2>
       <p>방이나 캐릭터를 눌러 보세요. 파트별 최근 보고와 진행 상황을 바로 볼 수 있어요.</p>
     </div>
 
     <div class="chips">
       <div class="chip on" id="motionToggle">✨ 움직임 ON</div>
-      <div class="chip"><span class="dot"></span> 5개 파트 가동</div>
-      <div class="chip">👥 피클 외 5파트</div>
+      <div class="chip"><span class="dot"></span> 6개 파트 가동</div>
+      <div class="chip">👥 피클 외 6파트</div>
     </div>
 
     <div class="map-card">
@@ -413,7 +434,7 @@
         <button class="pin" style="left:33%; top:65%;" data-part="sub">💳 구독·지출</button>
         <button class="pin" style="left:54%; top:68%;" data-part="cleanup">🧹 계정·메일</button>
         <button class="pin" style="left:75%; top:69%;" data-part="schedule">📅 일정·알림</button>
-        <button class="pin" style="left:78%; top:84%;" data-part="lounge">☕ 라운지</button>
+        <button class="pin" style="left:78%; top:84%;" data-part="selfcare">💪 자기관리</button>
       </div>
       <div class="map-hint">파트 배지를 탭하면 오늘 기준 진행 현황이 열려요</div>
     </div>
@@ -472,35 +493,41 @@
     </div>
   </div>
 
-  <div id="view-care" class="hidden">
+  <div id="view-selfcare" class="hidden">
     <div class="list-card">
-      <h3>🥗 오늘의 자기관리 · 11/28(토) <span class="badge-state">다이어트 중</span></h3>
-      <p>오늘 먹은 것·운동한 것을 여기서 바로 기록하거나 피클 채팅에 말씀해 주세요!</p>
-      <div class="form-row">
-        <select id="careType">
-          <option value="meal">🥗 식사</option>
-          <option value="workout">🏋️ 운동</option>
-        </select>
-        <input id="careInput" type="text" placeholder="예: 저녁 샐러드 / 러닝 30분" />
-        <button class="btn-add" id="careAddBtn">추가</button>
+      <h3>💪 운동 · 식단 기록하기 <span class="badge-state">다이어트 중</span></h3>
+      <div class="form-group">
+        <label>구분</label>
+        <div class="seg">
+          <button type="button" class="active" data-kind="diet">🥗 식단</button>
+          <button type="button" data-kind="workout">🏃 운동</button>
+        </div>
       </div>
+      <div class="form-group">
+        <label>날짜</label>
+        <input type="date" id="scDate" value="2026-11-28" />
+      </div>
+      <div class="form-group">
+        <label>내용</label>
+        <input type="text" id="scText" placeholder="예: 닭가슴살 샐러드 / 러닝 30분" />
+      </div>
+      <button type="button" class="btn-save" id="scSaveBtn">기록 저장하기</button>
     </div>
-
     <div class="list-card">
-      <h3>📅 기록 타임라인</h3>
-      <div id="careList"></div>
+      <h3>📅 누적 기록 <span class="badge-state" id="scCount">0건</span></h3>
+      <div id="scList"></div>
     </div>
   </div>
 
   <div id="view-memo" class="hidden">
     <div class="list-card">
       <h3>📝 비서실 메모 <span class="badge-state">업데이트</span></h3>
-      <p>기준 시각: 2026-11-28 21:11 (KST)</p>
-      <p>이 페이지는 피클 비서실의 현황판이에요. 변경이 필요하면 피클 채팅에서 바로 말씀해 주세요!</p>
+      <p>기준 시각: 2026-11-28 21:15 (KST)</p>
+      <p>운동·식단 기록은 이 기기 브라우저에 바로 저장돼요. 피클 채팅에 말씀하셔도 같이 정리해 드릴게요!</p>
     </div>
   </div>
 
-  <div class="footer-note">남현 비서실 · 업데이트 2026-11-28 21:11</div>
+  <div class="footer-note">남현 비서실 · 업데이트 2026-11-28 21:15</div>
 </div>
 
 <script>
@@ -509,8 +536,8 @@ const PARTS = {
     title: "🎯 지휘실 · 피클 본부",
     state: "정상 가동",
     rows: [
-      ["총괄 현황", "5개 파트 정상 대기 중 · 예약 알림 3건 가동 중"],
-      ["오늘 처리", "육육걸즈 탈퇴 완료, 월요일 업무·멜론 해지 알림 등록"],
+      ["총괄 현황", "6개 파트 정상 대기 중 · 예약 알림 3건 가동 중"],
+      ["오늘 처리", "육육걸즈 탈퇴 완료, 월요일 업무·멜론 해지 알림 등록, 자기관리 탭 추가"],
       ["다음 주요 일정", "11/30(월) 09:00 월요일 업무 시작 알림"]
     ]
   },
@@ -567,59 +594,15 @@ const PARTS = {
       ["매 30분", "제주맘 스마트스토어 문의·리뷰 자동 점검"]
     ]
   },
-  lounge: {
-    title: "☕ 라운지",
-    state: "휴식 중",
+  selfcare: {
+    title: "💪 자기관리 · 운동/식단",
+    state: "다이어트 중",
     rows: [
-      ["오늘의 메모", "주말 저녁은 편히 쉬세요! 새 톡톡 문의 들어오면 바로 알려드릴게요."]
+      ["오늘 식단", "11:00 그릭요거트 · 15:30 닭가슴살 그릭요거트 포케볼"],
+      ["바로 기록하기", "위쪽 [💪 자기관리] 탭에서 운동·식단을 직접 입력하고 저장할 수 있어요!"]
     ]
   }
 };
-
-const DEFAULT_CARE = [
-  { type: "meal", text: "아침 · 그릭 요거트", time: "11/28 11:00" },
-  { type: "meal", text: "늦점 · 집에서 만든 닭가슴살·그릭요거트 포케볼", time: "11/28 15:30" }
-];
-
-function loadCare() {
-  try {
-    const saved = JSON.parse(localStorage.getItem("namhyun_care_logs") || "null");
-    return Array.isArray(saved) && saved.length ? saved : DEFAULT_CARE;
-  } catch {
-    return DEFAULT_CARE;
-  }
-}
-
-function renderCare() {
-  const list = document.getElementById("careList");
-  const logs = loadCare();
-  list.innerHTML = logs.map(item => `
-    <div class="log-item">
-      <div>
-        <span class="log-tag ${item.type === "workout" ? "workout" : ""}">${item.type === "workout" ? "운동" : "식사"}</span>
-        ${item.text}
-      </div>
-      <div class="log-time">${item.time}</div>
-    </div>
-  `).join("");
-}
-
-document.getElementById("careAddBtn").addEventListener("click", () => {
-  const input = document.getElementById("careInput");
-  const val = input.value.trim();
-  if (!val) return;
-  const type = document.getElementById("careType").value;
-  const now = new Date();
-  const mm = String(now.getMonth() + 1).padStart(2, "0");
-  const dd = String(now.getDate()).padStart(2, "0");
-  const hh = String(now.getHours()).padStart(2, "0");
-  const mi = String(now.getMinutes()).padStart(2, "0");
-  const logs = loadCare();
-  logs.unshift({ type, text: val, time: `${mm}/${dd} ${hh}:${mi}` });
-  localStorage.setItem("namhyun_care_logs", JSON.stringify(logs));
-  input.value = "";
-  renderCare();
-});
 
 function renderPanel(key) {
   const d = PARTS[key] || PARTS.hq;
@@ -643,7 +626,7 @@ document.querySelectorAll(".tab").forEach(tab => {
     const target = tab.dataset.tab;
     document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
     tab.classList.add("active");
-    ["map","meeting","tasks","stats","care","memo"].forEach(v => {
+    ["map","meeting","tasks","stats","selfcare","memo"].forEach(v => {
       document.getElementById("view-" + v).classList.toggle("hidden", v !== target);
     });
   });
@@ -659,8 +642,68 @@ motionBtn.addEventListener("click", () => {
   motionBtn.textContent = motionOn ? "✨ 움직임 ON" : "✨ 움직임 OFF";
 });
 
+// Self-care localStorage tracker
+const SC_KEY = "namhyun_selfcare_logs_v1";
+const DEFAULT_LOGS = [
+  { id: 1, kind: "diet", date: "2026-11-28", text: "15:30 닭가슴살 · 그릭요거트 포케볼" },
+  { id: 2, kind: "diet", date: "2026-11-28", text: "11:00 그릭요거트" }
+];
+let scKind = "diet";
+
+function loadLogs() {
+  try {
+    const raw = localStorage.getItem(SC_KEY);
+    return raw ? JSON.parse(raw) : DEFAULT_LOGS;
+  } catch { return DEFAULT_LOGS; }
+}
+function saveLogs(logs) {
+  localStorage.setItem(SC_KEY, JSON.stringify(logs));
+}
+function renderLogs() {
+  const logs = loadLogs();
+  document.getElementById("scCount").textContent = logs.length + "건";
+  const box = document.getElementById("scList");
+  if (!logs.length) {
+    box.innerHTML = `<p style="color:#8C7E70;">아직 기록이 없어요. 위에서 첫 기록을 남겨 보세요!</p>`;
+    return;
+  }
+  box.innerHTML = logs.map(item => `
+    <div class="log-item">
+      <div>
+        <span class="log-tag ${item.kind === "diet" ? "tag-diet" : "tag-workout"}">${item.kind === "diet" ? "🥗 식단" : "🏃 운동"}</span>
+        <span style="font-size:12px;color:#8C7E70;">${item.date}</span>
+        <div style="font-size:13.5px;margin-top:3px;">${item.text.replace(/</g, "&lt;")}</div>
+      </div>
+      <button class="log-del" onclick="delLog(${item.id})">삭제</button>
+    </div>
+  `).join("");
+}
+window.delLog = function(id) {
+  const logs = loadLogs().filter(x => x.id !== id);
+  saveLogs(logs);
+  renderLogs();
+};
+
+document.querySelectorAll(".seg button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    scKind = btn.dataset.kind;
+    document.querySelectorAll(".seg button").forEach(b => b.classList.toggle("active", b === btn));
+  });
+});
+
+document.getElementById("scSaveBtn").addEventListener("click", () => {
+  const date = document.getElementById("scDate").value || "2026-11-28";
+  const text = document.getElementById("scText").value.trim();
+  if (!text) return;
+  const logs = loadLogs();
+  logs.unshift({ id: Date.now(), kind: scKind, date, text });
+  saveLogs(logs);
+  document.getElementById("scText").value = "";
+  renderLogs();
+});
+
 renderPanel("hq");
-renderCare();
+renderLogs();
 </script>
 </body>
 </html>

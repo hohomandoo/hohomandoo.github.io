@@ -90,7 +90,7 @@
   }
   .tabs {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 6px;
     margin-bottom: 12px;
   }
@@ -98,18 +98,20 @@
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: 14px;
-    padding: 9px 4px;
+    padding: 8px 6px;
     text-align: center;
     cursor: pointer;
     transition: all 0.18s ease;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
     color: var(--muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
   }
   .tab .ico {
-    display: block;
-    font-size: 16px;
-    margin-bottom: 3px;
+    font-size: 14px;
   }
   .tab.active {
     background: var(--accent);
@@ -302,6 +304,61 @@
     margin: 6px 0 0;
     padding-left: 18px;
   }
+  .form-row {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .form-row select, .form-row input {
+    background: var(--card-soft);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 13px;
+    color: var(--text);
+    font-family: inherit;
+  }
+  .form-row input { flex: 1; min-width: 0; }
+  .btn-add {
+    background: var(--accent);
+    color: #FFFDF9;
+    border: none;
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .log-item {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 0;
+    border-top: 1px solid #F0E9DC;
+    font-size: 13px;
+  }
+  .log-item:first-child { border-top: none; }
+  .log-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    margin-right: 6px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .log-tag.workout {
+    background: #E6F0FA;
+    color: #2162A6;
+  }
+  .log-time {
+    font-size: 11px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
   .hidden { display: none; }
   .footer-note {
     text-align: center;
@@ -329,6 +386,7 @@
     <div class="tab" data-tab="meeting"><span class="ico">💬</span>회의실</div>
     <div class="tab" data-tab="tasks"><span class="ico">📋</span>작업실</div>
     <div class="tab" data-tab="stats"><span class="ico">📊</span>비서현황</div>
+    <div class="tab" data-tab="care"><span class="ico">🏃</span>자기관리</div>
     <div class="tab" data-tab="memo"><span class="ico">📝</span>메모</div>
   </div>
 
@@ -414,15 +472,35 @@
     </div>
   </div>
 
+  <div id="view-care" class="hidden">
+    <div class="list-card">
+      <h3>🥗 오늘의 자기관리 · 11/28(토) <span class="badge-state">다이어트 중</span></h3>
+      <p>오늘 먹은 것·운동한 것을 여기서 바로 기록하거나 피클 채팅에 말씀해 주세요!</p>
+      <div class="form-row">
+        <select id="careType">
+          <option value="meal">🥗 식사</option>
+          <option value="workout">🏋️ 운동</option>
+        </select>
+        <input id="careInput" type="text" placeholder="예: 저녁 샐러드 / 러닝 30분" />
+        <button class="btn-add" id="careAddBtn">추가</button>
+      </div>
+    </div>
+
+    <div class="list-card">
+      <h3>📅 기록 타임라인</h3>
+      <div id="careList"></div>
+    </div>
+  </div>
+
   <div id="view-memo" class="hidden">
     <div class="list-card">
       <h3>📝 비서실 메모 <span class="badge-state">업데이트</span></h3>
-      <p>기준 시각: 2026-11-28 20:51 (KST)</p>
+      <p>기준 시각: 2026-11-28 21:11 (KST)</p>
       <p>이 페이지는 피클 비서실의 현황판이에요. 변경이 필요하면 피클 채팅에서 바로 말씀해 주세요!</p>
     </div>
   </div>
 
-  <div class="footer-note">남현 비서실 · 업데이트 2026-11-28 20:51</div>
+  <div class="footer-note">남현 비서실 · 업데이트 2026-11-28 21:11</div>
 </div>
 
 <script>
@@ -498,6 +576,51 @@ const PARTS = {
   }
 };
 
+const DEFAULT_CARE = [
+  { type: "meal", text: "아침 · 그릭 요거트", time: "11/28 11:00" },
+  { type: "meal", text: "늦점 · 집에서 만든 닭가슴살·그릭요거트 포케볼", time: "11/28 15:30" }
+];
+
+function loadCare() {
+  try {
+    const saved = JSON.parse(localStorage.getItem("namhyun_care_logs") || "null");
+    return Array.isArray(saved) && saved.length ? saved : DEFAULT_CARE;
+  } catch {
+    return DEFAULT_CARE;
+  }
+}
+
+function renderCare() {
+  const list = document.getElementById("careList");
+  const logs = loadCare();
+  list.innerHTML = logs.map(item => `
+    <div class="log-item">
+      <div>
+        <span class="log-tag ${item.type === "workout" ? "workout" : ""}">${item.type === "workout" ? "운동" : "식사"}</span>
+        ${item.text}
+      </div>
+      <div class="log-time">${item.time}</div>
+    </div>
+  `).join("");
+}
+
+document.getElementById("careAddBtn").addEventListener("click", () => {
+  const input = document.getElementById("careInput");
+  const val = input.value.trim();
+  if (!val) return;
+  const type = document.getElementById("careType").value;
+  const now = new Date();
+  const mm = String(now.getMonth() + 1).padStart(2, "0");
+  const dd = String(now.getDate()).padStart(2, "0");
+  const hh = String(now.getHours()).padStart(2, "0");
+  const mi = String(now.getMinutes()).padStart(2, "0");
+  const logs = loadCare();
+  logs.unshift({ type, text: val, time: `${mm}/${dd} ${hh}:${mi}` });
+  localStorage.setItem("namhyun_care_logs", JSON.stringify(logs));
+  input.value = "";
+  renderCare();
+});
+
 function renderPanel(key) {
   const d = PARTS[key] || PARTS.hq;
   const panel = document.getElementById("detailPanel");
@@ -520,7 +643,7 @@ document.querySelectorAll(".tab").forEach(tab => {
     const target = tab.dataset.tab;
     document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
     tab.classList.add("active");
-    ["map","meeting","tasks","stats","memo"].forEach(v => {
+    ["map","meeting","tasks","stats","care","memo"].forEach(v => {
       document.getElementById("view-" + v).classList.toggle("hidden", v !== target);
     });
   });
@@ -537,6 +660,7 @@ motionBtn.addEventListener("click", () => {
 });
 
 renderPanel("hq");
+renderCare();
 </script>
 </body>
 </html>

@@ -92,12 +92,14 @@
     white-space: nowrap;
   }
   .tabs {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    display: flex;
+    flex-wrap: wrap;
     gap: 6px;
     margin-bottom: 12px;
   }
   .tab {
+    flex: 1 1 calc(25% - 6px);
+    min-width: 74px;
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: 14px;
@@ -108,6 +110,7 @@
     font-size: 11.5px;
     font-weight: 700;
     color: var(--muted);
+    white-space: nowrap;
   }
   .tab .ico {
     display: block;
@@ -386,6 +389,25 @@
     cursor: pointer;
     padding: 2px 6px;
   }
+  .note-form {
+    display: grid;
+    grid-template-columns: 1fr 0.6fr;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .note-date {
+    grid-column: 1 / -1;
+  }
+  .note-key {
+    margin-top: 3px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-radius: 999px;
+    padding: 2px 8px;
+    display: inline-block;
+  }
   .hidden { display: none; }
   .footer-note {
     text-align: center;
@@ -414,19 +436,20 @@
     <div class="tab" data-tab="tasks"><span class="ico">📋</span>작업실</div>
     <div class="tab" data-tab="stats"><span class="ico">📊</span>비서현황</div>
     <div class="tab" data-tab="selfcare"><span class="ico">💪</span>자기관리</div>
+    <div class="tab" data-tab="music"><span class="ico">🎵</span>음악</div>
     <div class="tab" data-tab="memo"><span class="ico">📝</span>메모</div>
   </div>
 
   <div id="view-map">
     <div class="hero">
       <div class="hero-badge">🌊 유럽 해변뷰 테라스</div>
-      <h2>대표님, 6개 파트가 대기 중이에요</h2>
+      <h2>대표님, 7개 파트가 대기 중이에요</h2>
       <p>방이나 캐릭터를 눌러 보세요. 파트별 최근 보고와 진행 상황을 바로 볼 수 있어요.</p>
     </div>
 
     <div class="chips">
       <div class="chip on" id="motionToggle">✨ 움직임 ON</div>
-      <div class="chip"><span class="dot"></span> 6개 파트 가동</div>
+      <div class="chip"><span class="dot"></span> 7개 파트 가동</div>
       <div class="chip">🍋 지중해 테마</div>
     </div>
 
@@ -441,6 +464,7 @@
         <button class="pin" style="left:44%; top:59%;" data-part="cleanup">🧹 계정·메일</button>
         <button class="pin" style="left:60%; top:65%;" data-part="schedule">📅 일정·알림</button>
         <button class="pin" style="left:73%; top:82%;" data-part="selfcare">💪 자기관리</button>
+        <button class="pin" style="left:30%; top:88%;" data-part="music">🎵 음악</button>
       </div>
       <div class="map-hint">파트 배지를 탭하면 오늘 기준 진행 현황이 열려요</div>
     </div>
@@ -518,6 +542,31 @@
     <div class="list-card">
       <h3>📅 누적 기록 <span class="badge-state" id="scCount">0건</span></h3>
       <div id="scList"></div>
+    </div>
+  </div>
+
+  <div id="view-music" class="hidden">
+    <div class="list-card">
+      <h3>🎵 다가오는 음악 일정 <span class="badge-state">1건</span></h3>
+      <p><b>11/29(일) 12:00~13:00</b></p>
+      <p>보컬 멜로디 가이드 키 체킹 (사무실)</p>
+    </div>
+    <div class="list-card">
+      <h3>🎧 음악 활동 &amp; 수익화 메모 <span class="badge-state">정리 중</span></h3>
+      <ul>
+        <li><b>정기 정산</b>: 저작권료 · 실연자 분배료 매월 입금 확인 (상세 내역 비공개)</li>
+        <li><b>수익화 준비</b>: 보컬 샘플팩 · 코러스 소스 / 보컬 외주 포트폴리오 페이지</li>
+      </ul>
+    </div>
+    <div class="list-card">
+      <h3>🎙️ 보컬 · 녹음 메모장 <span class="badge-state" id="vnCount">0건</span></h3>
+      <div class="note-form">
+        <input type="text" id="vnSong" placeholder="곡명" />
+        <input type="text" id="vnKey" placeholder="키 (예: F#m)" />
+        <input type="date" id="vnDate" class="note-date" />
+      </div>
+      <button type="button" class="btn-save" id="vnSaveBtn">메모 저장하기</button>
+      <div id="vnList" style="margin-top:10px;"></div>
     </div>
   </div>
 
@@ -603,8 +652,30 @@ const PARTS = {
       ["오늘 식단", "11:00 그릭요거트 · 15:30 닭가슴살 그릭요거트 포케볼"],
       ["바로 기록하기", "위쪽 [💪 자기관리] 탭에서 운동·식단을 직접 입력하고 저장할 수 있어요!"]
     ]
+  },
+  music: {
+    title: "🎵 음악 · 보컬",
+    state: "키 체킹 준비",
+    rows: [
+      ["다가오는 일정", "11/29(일) 12:00~13:00 · 보컬 멜로디 가이드 키 체킹 (사무실)"],
+      ["정기 정산", "저작권료 · 실연자 분배료 매월 입금 확인 (상세 내역 비공개)"],
+      ["수익화 준비", "보컬 샘플팩 · 코러스 소스 / 보컬 외주 포트폴리오 페이지"],
+      ["바로 메모하기", "위쪽 [🎵 음악] 탭에서 곡명·키·녹음 일정을 기록할 수 있어요!"]
+    ]
   }
 };
+
+const TAB_VIEWS = ["map","meeting","tasks","stats","selfcare","music","memo"];
+
+function switchTab(target) {
+  const tab = document.querySelector('.tab[data-tab="' + target + '"]');
+  if (!tab) return;
+  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t === tab));
+  TAB_VIEWS.forEach(v => {
+    document.getElementById("view-" + v).classList.toggle("hidden", v !== target);
+  });
+  if (target === "music") renderVocalNotes();
+}
 
 function renderPanel(key) {
   const d = PARTS[key] || PARTS.hq;
@@ -620,18 +691,19 @@ function renderPanel(key) {
 }
 
 document.querySelectorAll(".pin").forEach(btn => {
-  btn.addEventListener("click", () => renderPanel(btn.dataset.part));
+  btn.addEventListener("click", () => {
+    const key = btn.dataset.part;
+    if (key === "music") {
+      switchTab("music");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+    renderPanel(key);
+  });
 });
 
 document.querySelectorAll(".tab").forEach(tab => {
-  tab.addEventListener("click", () => {
-    const target = tab.dataset.tab;
-    document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
-    tab.classList.add("active");
-    ["map","meeting","tasks","stats","selfcare","memo"].forEach(v => {
-      document.getElementById("view-" + v).classList.toggle("hidden", v !== target);
-    });
-  });
+  tab.addEventListener("click", () => switchTab(tab.dataset.tab));
 });
 
 const motionBtn = document.getElementById("motionToggle");
@@ -703,8 +775,61 @@ document.getElementById("scSaveBtn").addEventListener("click", () => {
   renderLogs();
 });
 
+const VN_KEY = "namhyun_vocal_notes_v1";
+function loadNotes() {
+  try {
+    const raw = localStorage.getItem(VN_KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch { return []; }
+}
+function saveNotes(notes) {
+  try { localStorage.setItem(VN_KEY, JSON.stringify(notes)); } catch {}
+}
+function esc(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+function renderVocalNotes() {
+  const notes = loadNotes();
+  const countEl = document.getElementById("vnCount");
+  if (countEl) countEl.textContent = notes.length + "건";
+  const box = document.getElementById("vnList");
+  if (!box) return;
+  if (!notes.length) {
+    box.innerHTML = `<p style="color:#7D91A1;font-size:12.5px;margin:0;">아직 메모가 없어요. 곡명과 키를 적어 두면 다음 연습 때 바로 꺼내 볼 수 있어요.</p>`;
+    return;
+  }
+  box.innerHTML = notes.map(n => `
+    <div class="log-item">
+      <div>
+        <div style="font-size:13.5px;font-weight:700;">🎙️ ${esc(n.song)}</div>
+        ${n.key ? `<span class="note-key">${esc(n.key)}</span>` : ""}
+        <span style="font-size:12px;color:#7D91A1;margin-left:6px;">${esc(n.date || "일정 미정")}</span>
+      </div>
+      <button class="log-del" onclick="delNote(${n.id})">삭제</button>
+    </div>
+  `).join("");
+}
+window.delNote = function(id) {
+  saveNotes(loadNotes().filter(n => n.id !== id));
+  renderVocalNotes();
+};
+document.getElementById("vnSaveBtn").addEventListener("click", () => {
+  const song = document.getElementById("vnSong").value.trim();
+  const key = document.getElementById("vnKey").value.trim();
+  const date = document.getElementById("vnDate").value;
+  if (!song) { document.getElementById("vnSong").focus(); return; }
+  const notes = loadNotes();
+  notes.unshift({ id: Date.now(), song, key, date });
+  saveNotes(notes);
+  document.getElementById("vnSong").value = "";
+  document.getElementById("vnKey").value = "";
+  document.getElementById("vnDate").value = "";
+  renderVocalNotes();
+});
+
 renderPanel("hq");
 renderLogs();
+renderVocalNotes();
 </script>
 </body>
 </html>

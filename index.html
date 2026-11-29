@@ -780,7 +780,28 @@ motionBtn.addEventListener("click", () => {
   motionBtn.textContent = motionOn ? "✨ 움직임 ON" : "✨ 움직임 OFF";
 });
 
-const SC_KEY = "namhyun_selfcare_logs_v1";
+const SC_KEY = "office_selfcare_logs_v1";
+const VN_KEY = "office_vocal_notes_v1";
+// 이전 버전 저장 키(영문 이니셜 포함)를 이름 노출 없이 찾아 새 키로 옮긴다.
+(function migrateLegacyKeys() {
+  const pairs = [[SC_KEY, "_selfcare_logs_v1"], [VN_KEY, "_vocal_notes_v1"]];
+  try {
+    pairs.forEach(([newKey, suffix]) => {
+      if (localStorage.getItem(newKey)) return;
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k !== newKey && k.endsWith(suffix)) {
+          const v = localStorage.getItem(k);
+          if (v !== null) {
+            localStorage.setItem(newKey, v);
+            localStorage.removeItem(k);
+          }
+          return;
+        }
+      }
+    });
+  } catch {}
+})();
 const DEFAULT_LOGS = [
   { id: 1, kind: "diet", date: "2026-11-28", text: "15:30 닭가슴살 · 그릭요거트 포케볼" },
   { id: 2, kind: "diet", date: "2026-11-28", text: "11:00 그릭요거트" }
@@ -839,7 +860,6 @@ document.getElementById("scSaveBtn").addEventListener("click", () => {
   renderLogs();
 });
 
-const VN_KEY = "namhyun_vocal_notes_v1";
 function loadNotes() {
   try {
     const raw = localStorage.getItem(VN_KEY);

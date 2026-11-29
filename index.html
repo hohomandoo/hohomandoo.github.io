@@ -189,6 +189,7 @@
     border-radius: 16px;
     overflow: hidden;
     background: #E8F3F8;
+    container-type: inline-size;
   }
   .map-wrap img {
     width: 100%;
@@ -200,35 +201,63 @@
   .pin {
     position: absolute;
     transform: translate(-50%, -50%);
-    background: rgba(255, 255, 255, 0.94);
-    border: 1.5px solid #D3E3ED;
-    border-radius: 999px;
-    padding: 4px 9px;
-    font-size: 11px;
-    font-weight: 800;
-    color: var(--text);
-    box-shadow: 0 4px 12px rgba(24, 58, 82, 0.18);
-    cursor: pointer;
-    white-space: nowrap;
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    transition: transform 0.18s ease, background 0.18s ease;
+    padding: 3px 7px 3px 6px;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 999px;
+    background: rgba(20, 52, 69, 0.82);
+    -webkit-backdrop-filter: blur(6px) saturate(1.1);
+    backdrop-filter: blur(6px) saturate(1.1);
+    color: #FFFFFF;
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    white-space: nowrap;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(10, 32, 46, 0.32);
+    transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  }
+  /* 배지 크기를 지도 폭에 맞춰 함께 줄여, 화면 폭이 달라져도 겹치지 않게 한다 */
+  .pin {
+    gap: 1.1cqw;
+    padding: 0.85cqw 1.9cqw 0.85cqw 1.6cqw;
+    font-size: 2.8cqw;
+  }
+  .pin::before {
+    content: "";
+    flex: 0 0 auto;
+    width: 4.5px;
+    height: 4.5px;
+    border-radius: 50%;
+    background: #3FD9A2;
+    box-shadow: 0 0 0 2px rgba(63, 217, 162, 0.22);
+  }
+  .pin::before {
+    width: 1.35cqw;
+    height: 1.35cqw;
+    box-shadow: 0 0 0 0.55cqw rgba(63, 217, 162, 0.22);
   }
   .pin:hover, .pin.active {
-    background: var(--accent);
-    color: #FFF;
-    border-color: var(--accent);
+    background: #12A66B;
+    border-color: rgba(196, 255, 232, 0.85);
+    box-shadow: 0 0 0 2px rgba(18, 166, 107, 0.25), 0 4px 14px rgba(8, 44, 34, 0.34);
     z-index: 5;
   }
   .pin.dark {
-    background: rgba(25, 83, 112, 0.94);
-    color: #FFF;
-    border-color: rgba(255,255,255,0.28);
+    background: rgba(26, 110, 148, 0.9);
+    border-color: rgba(199, 232, 247, 0.6);
+  }
+  .pin.dark::before {
+    background: #FFDCA0;
+    box-shadow: 0 0 0 0.55cqw rgba(255, 220, 160, 0.24);
   }
   .pin.dark:hover, .pin.dark.active {
     background: var(--accent-warm);
-    border-color: var(--accent-warm);
+    border-color: rgba(255, 228, 212, 0.85);
+    box-shadow: 0 0 0 2px rgba(199, 109, 69, 0.25), 0 4px 14px rgba(74, 32, 12, 0.34);
   }
   .floating .pin {
     animation: floaty 3.2s ease-in-out infinite;
@@ -456,15 +485,15 @@
     <div class="map-card">
       <div class="map-wrap floating" id="mapWrap">
         <img src="./office-map.webp" alt="남현 비서실 유럽 해변뷰 오피스 맵" width="900" height="900" />
-        <button class="pin dark" style="left:65%; top:27%;" data-part="hq">🎯 지휘실</button>
-        <button class="pin" style="left:16%; top:50%;" data-part="meeting">🏛️ 대회의실</button>
-        <button class="pin" style="left:47%; top:43%;" data-part="store">🛒 스마트스토어</button>
-        <button class="pin" style="left:63%; top:48%;" data-part="marketing">📣 마케팅·거래처</button>
-        <button class="pin" style="left:78%; top:53%;" data-part="sub">💳 구독·지출</button>
-        <button class="pin" style="left:44%; top:59%;" data-part="cleanup">🧹 계정·메일</button>
-        <button class="pin" style="left:60%; top:65%;" data-part="schedule">📅 일정·알림</button>
-        <button class="pin" style="left:73%; top:82%;" data-part="selfcare">💪 자기관리</button>
-        <button class="pin" style="left:30%; top:88%;" data-part="music">🎵 음악</button>
+        <button class="pin dark" style="left:63%; top:9%;" data-part="hq" aria-label="지휘실">지휘실</button>
+        <button class="pin" style="left:24%; top:19%;" data-part="store" aria-label="스마트스토어">스토어</button>
+        <button class="pin" style="left:80%; top:29%;" data-part="marketing" aria-label="마케팅·거래처">마케팅</button>
+        <button class="pin" style="left:43%; top:33%;" data-part="cleanup" aria-label="계정·메일">계정·메일</button>
+        <button class="pin" style="left:15%; top:48%;" data-part="meeting" aria-label="대회의실">회의실</button>
+        <button class="pin" style="left:80%; top:48%;" data-part="sub" aria-label="구독·지출">구독·지출</button>
+        <button class="pin" style="left:57%; top:59%;" data-part="schedule" aria-label="일정·알림">일정·알림</button>
+        <button class="pin" style="left:78%; top:83%;" data-part="selfcare" aria-label="자기관리">자기관리</button>
+        <button class="pin" style="left:18%; top:88%;" data-part="music" aria-label="음악">음악</button>
       </div>
       <div class="map-hint">파트 배지를 탭하면 오늘 기준 진행 현황이 열려요</div>
     </div>

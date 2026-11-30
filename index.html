@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="대표님 비서실" />
 <meta name="application-name" content="대표님 비서실" />
 <meta name="theme-color" content="#FBF5EA" />
-<meta name="app-version" content="20261130-5" />
+<meta name="app-version" content="20261130-6" />
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
 <link rel="icon" type="image/png" href="./apple-touch-icon.png" />
 <title>대표님 비서실 · 피클</title>
@@ -224,6 +224,27 @@
   .kpi-num.c-green { color: #4E9E5B; }
   .kpi-num.c-amber { color: #C08A32; }
   .kpi-num.c-gray { color: #9AA1A6; }
+
+  /* 클릭 가능한 KPI 칸 (오늘 할일 · 오늘 한일) */
+  .kpi-cell.tap {
+    -webkit-appearance: none;
+    appearance: none;
+    border: 0;
+    border-left: 1px solid #F1E9DA;
+    background: transparent;
+    font-family: inherit;
+    color: inherit;
+    cursor: pointer;
+    border-radius: 13px;
+    transition: background 0.16s ease, transform 0.16s ease;
+  }
+  .kpi-cell.tap:active,
+  .kpi-cell.tap:focus-visible {
+    background: #F7F2E6;
+    transform: scale(0.96);
+    outline: none;
+  }
+  .kpi-label .chev { color: #C2B8A8; font-weight: 900; margin-left: 2px; }
 
   /* ── 카테고리 카드 ──────────────────── */
   .grid {
@@ -652,6 +673,32 @@
     letter-spacing: -0.02em;
   }
 
+  /* ── 오늘 할일 · 한일 시트 ────────────── */
+  .task-list { margin-bottom: 2px; }
+  .task-list .check-row { padding: 11px 0; }
+  .task-empty {
+    margin: 6px 0 2px;
+    padding: 20px 14px;
+    border-radius: 18px;
+    background: #F1F8EE;
+    border: 1px solid #E3F0DC;
+    color: #3F7A48;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.55;
+    text-align: center;
+  }
+  .task-empty.gray { background: #FBF7EF; border-color: #F1E9DA; color: #93897A; }
+  .task-foot {
+    margin-top: 12px;
+    font-size: 10.5px;
+    color: #A79C8C;
+    text-align: center;
+    letter-spacing: -0.02em;
+    line-height: 1.5;
+  }
+
   .hidden { display: none !important; }
   .footer-note {
     text-align: center;
@@ -689,7 +736,7 @@
           <span class="bubble-mark">ㅍ</span>
           <span class="bubble-name">피클</span>
         </div>
-        <p class="bubble-text">오늘 한일 4건 · 할일 5건<br>17시 톡톡 발송까지 챙길게요</p>
+        <p class="bubble-text"><span id="bubbleTasks">오늘 한일 4건 · 할일 5건</span><br>17시 톡톡 발송까지 챙길게요</p>
       </div>
     </div>
 
@@ -698,14 +745,14 @@
         <span class="kpi-num c-green">4<span class="unit">채널</span></span>
         <span class="kpi-label">가동</span>
       </div>
-      <div class="kpi-cell">
-        <span class="kpi-num">5<span class="unit">건</span></span>
-        <span class="kpi-label">오늘 할일</span>
-      </div>
-      <div class="kpi-cell">
-        <span class="kpi-num c-amber">4<span class="unit">건</span></span>
-        <span class="kpi-label">오늘 한일</span>
-      </div>
+      <button type="button" class="kpi-cell tap" id="kpiTodoBtn" aria-label="오늘 할일 미완료 목록 보기">
+        <span class="kpi-num" id="kpiTodoNum">5<span class="unit">건</span></span>
+        <span class="kpi-label">오늘 할일<span class="chev">›</span></span>
+      </button>
+      <button type="button" class="kpi-cell tap" id="kpiDoneBtn" aria-label="오늘 한일 완료 목록 보기">
+        <span class="kpi-num c-amber" id="kpiDoneNum">4<span class="unit">건</span></span>
+        <span class="kpi-label">오늘 한일<span class="chev">›</span></span>
+      </button>
       <div class="kpi-cell">
         <span class="kpi-num c-gray">0<span class="unit">건</span></span>
         <span class="kpi-label">임시저장</span>
@@ -847,7 +894,7 @@
       <span class="sub" id="checkSummary">0 / 5</span>
     </div>
     <div class="card">
-      <h3>오늘 할 일 <span class="tag" id="dailyTag">0 / 5</span></h3>
+      <h3>오늘 업무 <span class="tag" id="dailyTag">0 / 9</span></h3>
       <div class="progress"><i id="dailyBar"></i></div>
       <div id="dailyList"></div>
       <button type="button" class="reset-btn" id="resetBtn">오늘 체크 초기화</button>
@@ -886,7 +933,7 @@
 
 <script>
 /* 빌드 버전: index.html을 고쳐 올릴 때 version.json과 이 값을 같은 값으로 올려 주세요 */
-const APP_VERSION = "20261130-5";
+const APP_VERSION = "20261130-6";
 
 /* ── 카테고리 상세 내용 (모두 비식별 일반 업무 표현) ── */
 const CATS = {
@@ -962,6 +1009,7 @@ const sheetBody = document.getElementById("sheetBody");
 function openSheet(key) {
   const d = CATS[key];
   if (!d) return;
+  taskMode = null;
   sheetTitle.textContent = d.title;
   sheetSub.textContent = d.sub;
   sheetBody.innerHTML = d.rows.map(r =>
@@ -976,6 +1024,7 @@ function closeSheet() {
   backdrop.classList.remove("show");
   sheet.classList.remove("show");
   document.body.classList.remove("sheet-open");
+  taskMode = null;
 }
 document.querySelectorAll(".cat-btn").forEach(btn => {
   btn.addEventListener("click", () => openSheet(btn.dataset.cat));
@@ -984,15 +1033,24 @@ document.getElementById("sheetClose").addEventListener("click", closeSheet);
 backdrop.addEventListener("click", closeSheet);
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
 
-/* ── 체크리스트 (localStorage) ── */
+/* ── 체크리스트 (localStorage) ──
+   '오늘 업무'는 하나의 리스트로 관리합니다.
+   checked === true  → 오늘 한일 (상단 KPI · 히어로 말풍선 · 시트에 함께 반영)
+   checked === false → 오늘 할 일 */
 const CHECK_KEY = "secretary_check_v1";
 const TODAY = "2026-11-30";
-const DAILY = [
-  { id: "d1", text: "스마트스토어 문의·리뷰 점검 확인", meta: "30분 주기 · 오늘 3회 확인" },
-  { id: "d2", text: "17:00 알림고객 톡톡 발송 확인", meta: "예약 발송 · 결과 확인까지" },
-  { id: "d3", text: "미연락 거래처 후속 연락", meta: "오전 회의 끝난 뒤" },
-  { id: "d4", text: "인플루언서 홍보 게시물 점검", meta: "협찬 게시물만 반응" },
-  { id: "d5", text: "17:45 업무보고 제출", meta: "초안은 자동으로 준비" }
+
+/* 기본 세팅: 오늘 이미 끝낸 일 4건(체크됨) + 아직 할 일 5건 */
+const TODAY_ITEMS = [
+  { id: "t1", text: "주간 업무 알림 전달", meta: "09:00 · 이번 주 할 일 정리", done: true },
+  { id: "t2", text: "아침 브리핑 확인", meta: "09:20 · 스토어·메일 상태 요약", done: true },
+  { id: "t3", text: "스마트스토어 문의·리뷰 1차 점검", meta: "오전 점검 3회 · 새 문의 없음", done: true },
+  { id: "t4", text: "17:00 톡톡 발송 예약 등록", meta: "재구매 쿠폰 포함 · 무료 한도 내", done: true },
+  { id: "t5", text: "스마트스토어 문의·리뷰 점검 확인", meta: "30분 주기 · 오후 점검 이어가기", done: false },
+  { id: "t6", text: "17:00 알림고객 톡톡 발송 확인", meta: "예약 발송 · 결과 확인까지", done: false },
+  { id: "t7", text: "미연락 거래처 후속 연락", meta: "오전 회의 끝난 뒤", done: false },
+  { id: "t8", text: "인플루언서 홍보 게시물 점검", meta: "협찬 게시물만 반응", done: false },
+  { id: "t9", text: "17:45 업무보고 제출", meta: "초안은 자동으로 준비", done: false }
 ];
 const WEEKLY = [
   { id: "w1", text: "카드뉴스 기획 3회 참여", meta: "화·목·토 10:00" },
@@ -1001,55 +1059,139 @@ const WEEKLY = [
   { id: "w4", text: "주간 매출·문의 결산", meta: "다음 주 계획에 반영" }
 ];
 
+let taskMode = null; // "todo" | "done" — 시트에 열려 있는 목록
+
+function defaultItems() {
+  const o = {};
+  TODAY_ITEMS.forEach(it => { o[it.id] = !!it.done; });
+  return o;
+}
 function loadCheck() {
   try {
     const raw = localStorage.getItem(CHECK_KEY);
     const data = raw ? JSON.parse(raw) : null;
-    if (data && data.date === TODAY) return data.items || {};
+    if (data && data.date === TODAY && data.items && typeof data.items === "object") {
+      return Object.assign(defaultItems(), data.items);
+    }
   } catch (e) {}
-  return {};
+  return defaultItems();
 }
 function saveCheck(items) {
   try { localStorage.setItem(CHECK_KEY, JSON.stringify({ date: TODAY, items: items })); } catch (e) {}
 }
+function todayCounts(items) {
+  const cur = items || loadCheck();
+  const done = TODAY_ITEMS.filter(it => cur[it.id]).length;
+  return { done: done, todo: TODAY_ITEMS.length - done };
+}
 
 const CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>';
+
+function checkRowHTML(it, on) {
+  return '<div class="check-row' + (on ? " on" : "") + '" data-id="' + it.id + '" role="checkbox" tabindex="0" aria-checked="' + (on ? "true" : "false") + '">' +
+    '<div class="check-box">' + CHECK_SVG + '</div>' +
+    '<div><div class="check-text">' + it.text + '</div><div class="check-meta">' + it.meta + '</div></div>' +
+  '</div>';
+}
+
+function toggleTask(id) {
+  const cur = loadCheck();
+  cur[id] = !cur[id];
+  saveCheck(cur);
+  renderChecks();          // 체크 탭 + 상단 KPI + 히어로 말풍선
+  if (taskMode) renderTaskSheet();
+}
+
+function renderHomeStats() {
+  const c = todayCounts();
+  const todoNum = document.getElementById("kpiTodoNum");
+  const doneNum = document.getElementById("kpiDoneNum");
+  if (todoNum) todoNum.innerHTML = c.todo + '<span class="unit">건</span>';
+  if (doneNum) doneNum.innerHTML = c.done + '<span class="unit">건</span>';
+  const bubble = document.getElementById("bubbleTasks");
+  if (bubble) bubble.textContent = "오늘 한일 " + c.done + "건 · 할일 " + c.todo + "건";
+}
 
 function renderChecks() {
   const items = loadCheck();
   const make = (list, boxId) => {
     const box = document.getElementById(boxId);
-    box.innerHTML = list.map(it =>
-      '<div class="check-row' + (items[it.id] ? " on" : "") + '" data-id="' + it.id + '" role="checkbox" tabindex="0" aria-checked="' + (items[it.id] ? "true" : "false") + '">' +
-        '<div class="check-box">' + CHECK_SVG + '</div>' +
-        '<div><div class="check-text">' + it.text + '</div><div class="check-meta">' + it.meta + '</div></div>' +
-      '</div>'
-    ).join("");
+    box.innerHTML = list.map(it => checkRowHTML(it, !!items[it.id])).join("");
     box.querySelectorAll(".check-row").forEach(row => {
-      const toggle = () => {
-        const cur = loadCheck();
-        cur[row.dataset.id] = !cur[row.dataset.id];
-        saveCheck(cur);
-        renderChecks();
-      };
-      row.addEventListener("click", toggle);
-      row.addEventListener("keydown", e => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); toggle(); } });
+      const hit = () => toggleTask(row.dataset.id);
+      row.addEventListener("click", hit);
+      row.addEventListener("keydown", e => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); hit(); } });
     });
   };
-  make(DAILY, "dailyList");
+  make(TODAY_ITEMS, "dailyList");
   make(WEEKLY, "weeklyList");
 
-  const dc = DAILY.filter(it => items[it.id]).length;
+  const dc = TODAY_ITEMS.filter(it => items[it.id]).length;
   const wc = WEEKLY.filter(it => items[it.id]).length;
-  document.getElementById("dailyTag").textContent = dc + " / " + DAILY.length;
+  document.getElementById("dailyTag").textContent = dc + " / " + TODAY_ITEMS.length;
   document.getElementById("weeklyTag").textContent = wc + " / " + WEEKLY.length;
-  document.getElementById("checkSummary").textContent = (dc + wc) + " / " + (DAILY.length + WEEKLY.length);
-  document.getElementById("dailyBar").style.width = Math.round(dc / DAILY.length * 100) + "%";
+  document.getElementById("checkSummary").textContent = (dc + wc) + " / " + (TODAY_ITEMS.length + WEEKLY.length);
+  document.getElementById("dailyBar").style.width = Math.round(dc / TODAY_ITEMS.length * 100) + "%";
   document.getElementById("weeklyBar").style.width = Math.round(wc / WEEKLY.length * 100) + "%";
+  renderHomeStats();
 }
+
+/* ── 오늘 할일 · 오늘 한일 시트 ── */
+function taskItems(mode) {
+  const items = loadCheck();
+  return TODAY_ITEMS.filter(it => (mode === "done" ? !!items[it.id] : !items[it.id]));
+}
+function renderTaskSheet() {
+  if (!taskMode) return;
+  const list = taskItems(taskMode);
+  const n = list.length;
+  if (taskMode === "todo") {
+    sheetTitle.textContent = "📋 오늘 할일 (미완료 " + n + "건)";
+    sheetSub.textContent = n ? "항목을 누르면 바로 완료로 넘어가요" : "남은 할 일이 없어요";
+  } else {
+    sheetTitle.textContent = "✅ 오늘 한일 (완료 " + n + "건)";
+    sheetSub.textContent = n ? "항목을 누르면 다시 할일로 돌아가요" : "체크한 일이 아직 없어요";
+  }
+  let html;
+  if (!n) {
+    html = taskMode === "todo"
+      ? '<div class="task-empty">오늘 할 일을 모두 끝냈어요! 🎉<br>이제 남은 일정만 챙기면 돼요.</div>'
+      : '<div class="task-empty gray">아직 체크한 일이 없어요.<br>할일을 눌러 완료하면 여기에 모여요.</div>';
+  } else {
+    html = '<div class="task-list">' + list.map(it => checkRowHTML(it, taskMode === "done")).join("") + '</div>';
+  }
+  html += '<div class="task-foot">✅ 체크 탭과 이 기기에 함께 저장돼요<br>기준: 오늘 업무 ' + TODAY_ITEMS.length + '건</div>';
+  sheetBody.innerHTML = html;
+  sheetBody.scrollTop = 0;
+}
+function openTaskSheet(mode) {
+  taskMode = mode;
+  renderTaskSheet();
+  backdrop.classList.add("show");
+  sheet.classList.add("show");
+  document.body.classList.add("sheet-open");
+}
+document.getElementById("kpiTodoBtn").addEventListener("click", function () { openTaskSheet("todo"); });
+document.getElementById("kpiDoneBtn").addEventListener("click", function () { openTaskSheet("done"); });
+
+/* 시트가 다시 그려져도 탭이 살아 있도록 위임 처리 */
+sheetBody.addEventListener("click", function (e) {
+  const row = e.target.closest ? e.target.closest("[data-id]") : null;
+  if (!row) return;
+  toggleTask(row.dataset.id);
+});
+sheetBody.addEventListener("keydown", function (e) {
+  if (e.key !== " " && e.key !== "Enter") return;
+  const row = e.target.closest ? e.target.closest("[data-id]") : null;
+  if (!row) return;
+  e.preventDefault();
+  toggleTask(row.dataset.id);
+});
+
 document.getElementById("resetBtn").addEventListener("click", () => {
-  saveCheck({});
+  saveCheck(defaultItems());
   renderChecks();
+  if (taskMode) renderTaskSheet();
 });
 renderChecks();
 

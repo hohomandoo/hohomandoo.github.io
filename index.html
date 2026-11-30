@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="대표님 비서실" />
 <meta name="application-name" content="대표님 비서실" />
 <meta name="theme-color" content="#FBF5EA" />
-<meta name="app-version" content="20261130-3" />
+<meta name="app-version" content="20261130-4" />
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
 <link rel="icon" type="image/png" href="./apple-touch-icon.png" />
 <title>대표님 비서실 · 피클</title>
@@ -138,9 +138,9 @@
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 1.92 / 1;
+    aspect-ratio: 1.86 / 1;
     object-fit: cover;
-    object-position: 66% 46%;
+    object-position: 50% 50%;
     user-select: none;
   }
   .hero::after {
@@ -154,7 +154,7 @@
   .bubble {
     position: absolute;
     top: 11px; left: 11px;
-    max-width: 78%;
+    max-width: 68%;
     background: rgba(255, 255, 255, 0.97);
     border-radius: 15px 15px 15px 5px;
     padding: 8px 11px 9px;
@@ -184,7 +184,7 @@
   .bubble-name { font-size: 10.5px; font-weight: 800; color: #8A8073; letter-spacing: -0.01em; }
   .bubble-text {
     margin: 0;
-    font-size: 12px;
+    font-size: 11.8px;
     font-weight: 800;
     letter-spacing: -0.02em;
     color: #2B2620;
@@ -561,9 +561,9 @@
     cursor: pointer;
     transition: background 0.18s ease, color 0.18s ease;
   }
-  .tab .ico { font-size: 17px; line-height: 1.1; filter: grayscale(0.55) opacity(0.75); transition: filter 0.18s ease; }
+  .tab .ico { display: block; font-size: 16px; line-height: 1.35; opacity: 0.72; transition: opacity 0.18s ease, transform 0.18s ease; }
   .tab.active { background: #EFF6EC; color: #2F7A46; }
-  .tab.active .ico { filter: none; }
+  .tab.active .ico { opacity: 1; transform: translateY(-1px); }
 
   /* ── 상세 시트 ──────────────────────── */
   .backdrop {
@@ -682,13 +682,13 @@
   <!-- ── 홈 ── -->
   <div id="view-home">
     <div class="hero">
-      <img src="./hero-pickle.webp" alt="따뜻한 나무 책상 앞에서 모니터를 보며 일하는 풀색 피클 캐릭터" width="1200" height="800" />
+      <img src="./hero-pickle.webp" alt="따뜻한 나무 책상 앞에서 모니터를 보며 일하는 풀색 피클 캐릭터" width="1286" height="620" />
       <div class="bubble">
         <div class="bubble-top">
           <span class="bubble-mark">ㅍ</span>
           <span class="bubble-name">피클</span>
         </div>
-        <p class="bubble-text">오늘 한일 4건! 남은 5건은 17시 톡톡까지 챙길게요</p>
+        <p class="bubble-text">오늘 한일 4건 · 할일 5건<br>17시 톡톡 발송까지 챙길게요</p>
       </div>
     </div>
 
@@ -718,8 +718,8 @@
           <span class="cat-badge">정상</span>
         </div>
         <ul class="cat-list">
-          <li><b>30분 주기</b> 문의·리뷰 모니터링 가동</li>
-          <li>신규 주문·배송 현황 확인</li>
+          <li><b>30분 주기</b> 문의·리뷰 점검</li>
+          <li>신규 주문·배송 확인</li>
           <li>도매 문의 응대 대기</li>
         </ul>
         <button type="button" class="cat-btn" data-cat="store">상세 보기 <span class="arw">→</span></button>
@@ -744,9 +744,9 @@
           <span class="cat-badge">17:00</span>
         </div>
         <ul class="cat-list">
-          <li>알림고객 톡톡 <b>17:00</b> 예약 발송 대기</li>
-          <li>재구매 할인 쿠폰 연동 완료</li>
-          <li>인플루언서 홍보 건 점검</li>
+          <li><b>17:00</b> 톡톡 예약 발송 대기</li>
+          <li>할인 쿠폰 연동 완료</li>
+          <li>인플루언서 홍보 점검</li>
         </ul>
         <button type="button" class="cat-btn" data-cat="market">상세 보기 <span class="arw">→</span></button>
       </div>
@@ -759,7 +759,7 @@
         <ul class="cat-list">
           <li>거래처 공급가 안내 완료</li>
           <li>미연락 거래처 후속 확인</li>
-          <li><b>17:45</b> 업무보고 초안 예약</li>
+          <li><b>17:45</b> 업무보고 초안</li>
         </ul>
         <button type="button" class="cat-btn" data-cat="inner">상세 보기 <span class="arw">→</span></button>
       </div>
@@ -885,7 +885,7 @@
 
 <script>
 /* 빌드 버전: index.html을 고쳐 올릴 때 version.json과 이 값을 같은 값으로 올려 주세요 */
-const APP_VERSION = "20261130-3";
+const APP_VERSION = "20261130-4";
 
 /* ── 카테고리 상세 내용 (모두 비식별 일반 업무 표현) ── */
 const CATS = {

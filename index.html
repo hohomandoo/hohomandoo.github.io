@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="대표님 비서실" />
 <meta name="application-name" content="대표님 비서실" />
 <meta name="theme-color" content="#FBF5EA" />
-<meta name="app-version" content="20261202-1" />
+<meta name="app-version" content="20261202-2" />
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
 <link rel="icon" type="image/png" href="./apple-touch-icon.png" />
 <title>대표님 비서실 · 피클</title>
@@ -736,7 +736,7 @@
           <span class="bubble-mark">ㅍ</span>
           <span class="bubble-name">피클</span>
         </div>
-        <p class="bubble-text"><span id="bubbleTasks">오늘 한일 1건 · 할일 8건</span><br>신규 주문 6건이랑 도매 메일 회신부터 챙길게요</p>
+        <p class="bubble-text"><span id="bubbleTasks">오늘 한일 1건 · 할일 9건</span><br>신규 주문 6건이랑 소시지 영상 촬영까지 챙길게요</p>
       </div>
     </div>
 
@@ -746,7 +746,7 @@
         <span class="kpi-label">가동</span>
       </div>
       <button type="button" class="kpi-cell tap" id="kpiTodoBtn" aria-label="오늘 할일 미완료 목록 보기">
-        <span class="kpi-num" id="kpiTodoNum">8<span class="unit">건</span></span>
+        <span class="kpi-num" id="kpiTodoNum">9<span class="unit">건</span></span>
         <span class="kpi-label">오늘 할일<span class="chev">›</span></span>
       </button>
       <button type="button" class="kpi-cell tap" id="kpiDoneBtn" aria-label="오늘 한일 완료 목록 보기">
@@ -789,12 +789,12 @@
       <div class="cat market">
         <div class="cat-head">
           <div class="cat-title"><span class="emoji">📣</span>마케팅</div>
-          <span class="cat-badge">대기 3</span>
+          <span class="cat-badge">대기 4</span>
         </div>
         <ul class="cat-list">
+          <li><b>소시지 영상</b> 촬영·전달 (오늘 스케줄)</li>
           <li><b>도매 문의</b> 회신 초안 최종 확인</li>
           <li>거래처·제작지원 회신 확인</li>
-          <li>협찬 게시물 반응 점검</li>
         </ul>
         <button type="button" class="cat-btn" data-cat="market">상세 보기 <span class="arw">→</span></button>
       </div>
@@ -813,7 +813,7 @@
       </div>
     </div>
 
-    <div class="footer-note">대표님 비서실 · 기준 12.02 09:05</div>
+    <div class="footer-note">대표님 비서실 · 기준 12.02 09:15</div>
   </div>
 
   <!-- ── 일정 ── -->
@@ -823,7 +823,7 @@
       <span class="sub">12월 2일 수요일</span>
     </div>
     <div class="card">
-      <h3>오늘 타임라인 <span class="tag">완료 1 · 가동 1 · 예약 1</span></h3>
+      <h3>오늘 타임라인 <span class="tag">완료 1 · 가동 1 · 예약 2</span></h3>
       <ul class="timeline">
         <li class="done">
           <div class="tl-time">09:00</div>
@@ -839,6 +839,14 @@
           <div class="tl-body">
             <div class="tl-title">스마트스토어 점검 <span class="st live">가동 중</span></div>
             <div class="tl-desc">문의·리뷰 새 건 확인, 30분마다 반복</div>
+          </div>
+        </li>
+        <li class="wait">
+          <div class="tl-time">오늘 중</div>
+          <div class="tl-dot"></div>
+          <div class="tl-body">
+            <div class="tl-title">소시지 제품 영상 촬영·전달 <span class="st wait">예정</span></div>
+            <div class="tl-desc">거래처 요청 영상 1편 촬영 후 발송</div>
           </div>
         </li>
         <li class="wait">
@@ -867,17 +875,17 @@
       <div class="week-row"><span class="k">12.05 (토)</span><span class="v">10:00 카드뉴스 기획 · 주간 결산</span></div>
       <div class="week-row"><span class="k">12.08 (월)</span><span class="v">09:00 주간 업무 알림 · 재계약 서류 기간 시작</span></div>
     </div>
-    <div class="footer-note">기준 12.02 09:05 · 시각은 모두 한국 시간</div>
+    <div class="footer-note">기준 12.02 09:15 · 시각은 모두 한국 시간</div>
   </div>
 
   <!-- ── 체크 ── -->
   <div id="view-check" class="hidden">
     <div class="view-title">
       <h2>✅ 오늘 체크</h2>
-      <span class="sub" id="checkSummary">1 / 13</span>
+      <span class="sub" id="checkSummary">1 / 14</span>
     </div>
     <div class="card">
-      <h3>오늘 업무 <span class="tag" id="dailyTag">1 / 9</span></h3>
+      <h3>오늘 업무 <span class="tag" id="dailyTag">1 / 10</span></h3>
       <div class="progress"><i id="dailyBar"></i></div>
       <div id="dailyList"></div>
       <button type="button" class="reset-btn" id="resetBtn">오늘 체크 초기화</button>
@@ -916,13 +924,13 @@
 
 <script>
 /* 빌드 버전: index.html을 고쳐 올릴 때 version.json과 이 값을 같은 값으로 올려 주세요 */
-const APP_VERSION = "20261202-1";
+const APP_VERSION = "20261202-2";
 
 /* ── 카테고리 상세 내용 (모두 비식별 일반 업무 표현) ── */
 const CATS = {
   store: {
     title: "🛍️ 스마트스토어",
-    sub: "신규 주문 6건·배송준비 2건 · 톡톡 0건 · 기준 12.02 09:05",
+    sub: "신규 주문 6건·배송준비 2건 · 톡톡 0건 · 기준 12.02 09:15",
     rows: [
       ["톡톡·Q&A", "오늘 아침 점검에서 톡톡·Q&A 새 문의가 0건이었고, 대기 중인 문의도 없어요."],
       ["신규 주문", "09:00 점검 기준 신규 주문 6건, 배송준비 2건을 확인했어요. 접수분을 확인하고 송장까지 등록할게요."],
@@ -933,7 +941,7 @@ const CATS = {
   },
   insta: {
     title: "📸 인스타",
-    sub: "어제 밤 카드뉴스 업로드 완료 · 목 10:00 기획 · 기준 12.02 09:05",
+    sub: "어제 밤 카드뉴스 업로드 완료 · 목 10:00 기획 · 기준 12.02 09:15",
     rows: [
       ["업로드", "어제 밤 카드뉴스 업로드를 마쳤습니다. 게시물 반응은 다음 점검 때 함께 보여 드릴게요."],
       ["기획 루틴", "매주 화·목·토 10:00에 주제 후보 3가지를 먼저 제안해 드립니다. 다음은 내일 목요일 10:00입니다."],
@@ -944,8 +952,9 @@ const CATS = {
   },
   market: {
     title: "📣 마케팅",
-    sub: "도매 회신 초안 최종 확인 · 거래처 회신 대기 · 기준 12.02 09:05",
+    sub: "소시지 영상 촬영·전달 · 도매 회신 초안 확인 · 기준 12.02 09:15",
     rows: [
+      ["영상 촬영", "거래처 요청에 따라 소시지 제품 영상 1편을 오늘 촬영해 전달할 예정입니다."],
       ["도매 문의", "도매 문의 회신 초안을 조건(수량별 단가·최소 수량·배송·샘플)까지 정리해 두었습니다. 확인해 주시면 보내고 후속 일정을 챙길게요."],
       ["거래처 회신", "공급가·가격 질서·제작지원 관련 회신이 오는 대로 확인해 다음 단계를 정리합니다."],
       ["가격 관리", "외부 입점몰에서 판매가가 낮게 노출되면 가격 질서가 흔들려 거래처와 진행이 어려워집니다. 판매가 원가 복귀는 어제 마무리했습니다."],
@@ -955,13 +964,13 @@ const CATS = {
   },
   inner: {
     title: "📋 내부업무",
-    sub: "업무보고 17:45 · 12월 서류 준비 · 기준 12.02 09:05",
+    sub: "업무보고 17:45 · 12월 서류 준비 · 기준 12.02 09:15",
     rows: [
       ["업무보고", "오늘 처리한 일을 '주요 업무'와 '업무 내용'으로 나눠 17:45에 초안을 정리합니다."],
       ["12월 서류", "12월 구독 갱신·재계약 서류 일정을 확인해 마감일을 미리 챙깁니다. 내일 갱신 점검, 재계약 서류 6종은 미리 준비해 둘게요."],
       ["지원사업", "인플루언서 마케팅 지원사업 결과보고를 이번 주 안에 정리해 제출해야 합니다."],
       ["거래처", "공급가·출고 관련 연락은 회신이 오는 대로 이어서 처리합니다."],
-      ["비서실", "비서실 화면을 12월 2일 09:05 기준으로 새로 정리했습니다."]
+      ["비서실", "비서실 화면을 12월 2일 09:15 기준으로 새로 정리했습니다."]
     ]
   }
 };
@@ -997,7 +1006,7 @@ function openSheet(key) {
   sheetSub.textContent = d.sub;
   sheetBody.innerHTML = d.rows.map(r =>
     '<div class="d-row"><div class="lab">' + r[0] + '</div><div class="val">' + r[1] + '</div></div>'
-  ).join("") + '<div class="d-note">기준 12.02 09:05 · 문의는 채팅으로 바로 말씀해 주세요</div>';
+  ).join("") + '<div class="d-note">기준 12.02 09:15 · 문의는 채팅으로 바로 말씀해 주세요</div>';
   backdrop.classList.add("show");
   sheet.classList.add("show");
   document.body.classList.add("sheet-open");
@@ -1023,7 +1032,7 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheet()
 const CHECK_KEY = "secretary_check_v1";
 const TODAY = "2026-12-02";
 
-/* 기본 세팅: 오늘 이미 끝낸 일 1건(체크됨) + 아직 할 일 8건 */
+/* 기본 세팅: 오늘 이미 끝낸 일 1건(체크됨) + 아직 할 일 9건 */
 const TODAY_ITEMS = [
   { id: "t1", text: "오전 스토어·메일 상태 점검", meta: "09:00 · 톡톡·Q&A 0건, 신규 주문 6건 확인 완료", done: true },
   { id: "t2", text: "신규 주문 6건·배송준비 2건 발송 처리", meta: "접수분 확인 및 송장 등록", done: false },
@@ -1033,7 +1042,8 @@ const TODAY_ITEMS = [
   { id: "t6", text: "인스타 체험단·지원사업 결과보고 점검", meta: "게시물 지표·제출 서류 확인", done: false },
   { id: "t7", text: "협찬 게시물 반응 점검", meta: "제품 홍보 태그 게시물 확인", done: false },
   { id: "t8", text: "일일 업무보고 정리", meta: "17:45 · 주요 업무 / 업무 내용 분리", done: false },
-  { id: "t9", text: "12월 구독·재계약 서류 일정 챙기기", meta: "내일 구독 갱신 점검·재계약 서류 6종 사전 준비", done: false }
+  { id: "t9", text: "12월 구독·재계약 서류 일정 챙기기", meta: "내일 구독 갱신 점검·재계약 서류 6종 사전 준비", done: false },
+  { id: "t10", text: "소시지 제품 영상 촬영·전달", meta: "오늘 스케줄 · 거래처 요청 영상 1편 촬영 후 발송", done: false }
 ];
 const WEEKLY = [
   { id: "w1", text: "카드뉴스 기획 3회 참여", meta: "화·목·토 10:00 (화요일 완료)" },

@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="대표님 비서실" />
 <meta name="application-name" content="대표님 비서실" />
 <meta name="theme-color" content="#FBF5EA" />
-<meta name="app-version" content="v20261207-1" />
+<meta name="app-version" content="v20261207-2" />
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
 <link rel="icon" type="image/png" href="./apple-touch-icon.png" />
 <title>대표님 비서실 · 피클</title>
@@ -794,7 +794,7 @@
         </div>
         <ul class="cat-list">
           <li><b>오늘 09:30</b> 제품 영상 촬영·전달 확인</li>
-          <li><b>B2B 문의처</b> 수량 회신 대기</li>
+          <li><b>B2B 문의처</b> 결재 후 가격 회신</li>
           <li><b>파트너사</b> 소량 테스트 안내 정리</li>
         </ul>
         <button type="button" class="cat-btn" data-cat="market">상세 보기 <span class="arw">→</span></button>
@@ -950,7 +950,7 @@
 
 <script>
 /* 빌드 버전: index.html을 고쳐 올릴 때 version.json과 이 값을 같은 값으로 올려 주세요 */
-const APP_VERSION = "v20261207-1";
+const APP_VERSION = "v20261207-2";
 
 /* ── 카테고리 상세 내용 (모두 비식별 일반 업무 표현) ── */
 const CATS = {
@@ -978,10 +978,10 @@ const CATS = {
   },
   market: {
     title: "📣 마케팅",
-    sub: "영상 전달 12/7 09:30 · B2B 수량 회신 대기 · 기준 12.07 09:20",
+    sub: "영상 전달 12/7 · B2B 결재 후 가격 회신 · 기준 12.07 13:30",
     rows: [
       ["영상", "오늘(12/7 월) 09:30에 제품 영상 촬영·전달 일정이 잡혀 있어요. 파일과 전달처를 확인하고 알려 드렸고, 발송은 대표님 확인을 받고 진행합니다."],
-      ["B2B 문의", "12/4에 B2B 도매 문의처에서 직접 연락이 왔어요. 12/19경 매장을 오픈할 예정이고, 예상 주문 수량을 확인한 뒤 다시 연락 주겠다고 했습니다. 수량을 정리해 두면 다음 연락에 바로 답할 수 있어요."],
+      ["B2B 문의", "12/7에 B2B 도매 문의처에서 정기 발주 조건(격주 납품·공급가 안)으로 연락이 왔어요. 내부 결재를 받은 뒤 최종 가격을 다시 회신할 예정입니다."],
       ["파트너사 테스트", "파트너사가 요청한 소량 테스트 건은 30개 생산이 가능하다고 확인했어요. 안내 문구를 정리해 두면 회신에 바로 쓸 수 있습니다."],
       ["거래처 회신", "공급가·가격 질서·제작지원 관련 회신이 오는 대로 확인해 다음 단계를 정리합니다."],
       ["가격 관리", "외부 입점몰에서 판매가가 낮게 노출되면 가격 질서가 흔들려 거래처와 진행이 어려워집니다. 12/14 6종 세트 원복 일정도 함께 보고 있어요."],
@@ -1065,7 +1065,7 @@ const TODAY_ITEMS = [
   { id: "t3", text: "제품 영상 촬영·전달 확인", meta: "09:30 · 파일·전달처 확인 후 전달", done: false },
   { id: "t4", text: "스마트스토어 톡톡·리뷰 30분 주기 점검", meta: "09:09 기준 변동 없음 · 월요일도 계속 점검", done: false },
   { id: "t5", text: "재계약 서류 6종 최종 확인", meta: "6종 구비 완료 · 내일 12/8(화) 접수", done: false },
-  { id: "t6", text: "B2B 도매 문의 수량 회신 정리", meta: "12/19경 오픈 예정 · 예상 주문 수량 정리", done: false },
+  { id: "t6", text: "B2B 도매 문의 내부 결재 후 가격 회신", meta: "정기 발주 조건 접수 · 결재 완료 시 최종 가격 안내", done: false },
   { id: "t7", text: "파트너사 소량 테스트 안내 정리", meta: "30개 생산 확인 · 회신 문구 준비", done: false },
   { id: "t8", text: "새벽에 온 메일 8건 확인", meta: "대용량 첨부 1건 · 받을지 정해서 알려 주기", done: false },
   { id: "t9", text: "주간 결산 정리", meta: "이번 주 업무 정리 · 업무보고에 반영", done: false },
@@ -1074,7 +1074,7 @@ const TODAY_ITEMS = [
 const WEEKLY = [
   { id: "w1", text: "카드뉴스 기획 3회 참여", meta: "화·목·토 루틴 · 다음 회차 12/8(화) 10:00" },
   { id: "w2", text: "체험단·지원사업 결과보고 제출", meta: "이번 주 안에 제출" },
-  { id: "w3", text: "도매·협업 회신 확인", meta: "수량 회신 대기" },
+  { id: "w3", text: "도매·협업 회신 확인", meta: "B2B 내부 결재 후 가격 회신 대기" },
   { id: "w4", text: "재계약 서류 6종 준비", meta: "구비 완료 · 12/8 시작일 접수 대기" }
 ];
 let taskMode = null; // "todo" | "done" — 시트에 열려 있는 목록

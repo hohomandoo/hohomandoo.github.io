@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="대표님 비서실" />
 <meta name="application-name" content="대표님 비서실" />
 <meta name="theme-color" content="#FBF5EA" />
-<meta name="app-version" content="v20261214-1" />
+<meta name="app-version" content="v20261215-1" />
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
 <link rel="icon" type="image/png" href="./apple-touch-icon.png" />
 <title>대표님 비서실 · 피클</title>
@@ -722,7 +722,7 @@
       <h1>대표님 비서실</h1>
     </div>
     <div class="header-actions">
-      <div class="live-pill"><span class="live-dot"></span>LIVE · 12.14</div>
+      <div class="live-pill"><span class="live-dot"></span>LIVE · 12.15</div>
       <button type="button" class="refresh-btn" id="refreshBtn" aria-label="새로고침" title="최신 버전으로 새로고침">🔄</button>
     </div>
   </div>
@@ -736,7 +736,7 @@
           <span class="bubble-mark">ㅍ</span>
           <span class="bubble-name">피클</span>
         </div>
-        <p class="bubble-text"><span id="bubbleTasks">오늘 한일 3건 · 할일 8건</span><br>월요일이에요. 설 프로모션 제안 마감이 오늘 14:00이고 09:30에 6종 세트 가격 원복이 걸려 있어요. 스토어는 밤사이 새 문의 0건·새 리뷰 0건에 미답글도 없어요. 오늘은 흐리고 5~7도, 비 소식은 없어요</p>
+        <p class="bubble-text"><span id="bubbleTasks">오늘 한일 3건 · 할일 9건</span><br>화요일이에요. 내일 마감인 설 명절 특별 기획전 품목 결정이 제일 급하고, 오늘은 입점몰 재계약 서명 최종 확인 날이에요. 스토어는 밤사이 새 문의 0건·새 리뷰 0건이에요. 오늘은 흐리고 4~8도, 미세먼지는 좋음이고 내일은 비 소식이 있어요</p>
       </div>
     </div>
 
@@ -746,7 +746,7 @@
         <span class="kpi-label">가동</span>
       </div>
       <button type="button" class="kpi-cell tap" id="kpiTodoBtn" aria-label="오늘 할일 미완료 목록 보기">
-        <span class="kpi-num" id="kpiTodoNum">8<span class="unit">건</span></span>
+        <span class="kpi-num" id="kpiTodoNum">9<span class="unit">건</span></span>
         <span class="kpi-label">오늘 할일<span class="chev">›</span></span>
       </button>
       <button type="button" class="kpi-cell tap" id="kpiDoneBtn" aria-label="오늘 한일 완료 목록 보기">
@@ -768,8 +768,8 @@
         <ul class="cat-list">
           <li>톡톡·Q&A <b>새 문의 0건</b> · 미답글 없음</li>
           <li>리뷰 <b>새 리뷰 0건</b> · 미답글 0건</li>
-          <li>설 프로모션 <b>제안 마감 오늘 14:00</b></li>
-          <li>6종 세트 <b>가격 원복 09:30</b></li>
+          <li>설 명절 기획전 <b>참여 결정 내일 마감</b></li>
+          <li>참여 품목 <b>최대 3개</b> · 신청서 제출 대기</li>
         </ul>
         <button type="button" class="cat-btn" data-cat="store">상세 보기 <span class="arw">→</span></button>
       </div>
@@ -777,12 +777,12 @@
       <div class="cat insta">
         <div class="cat-head">
           <div class="cat-title"><span class="emoji">📸</span>인스타</div>
-          <span class="cat-badge">화·목·토 10:00</span>
+          <span class="cat-badge">오늘 10:00</span>
         </div>
         <ul class="cat-list">
           <li>지난 회차 <b>카드뉴스 5장</b> 업로드 완료</li>
+          <li>오늘 회차 <b>10:00 기획</b> · 화요일 루틴</li>
           <li>주제 3가지 <b>제안 · 선택 대기</b></li>
-          <li>다음 기획 <b>내일 10:00</b></li>
           <li>게시물 <b>반응·지표</b> 확인 중</li>
         </ul>
         <button type="button" class="cat-btn" data-cat="insta">상세 보기 <span class="arw">→</span></button>
@@ -795,7 +795,8 @@
         </div>
         <ul class="cat-list">
           <li><b>B2B 도매</b> 5kg 구성 결재 후 최종 공급가 회신 대기</li>
-          <li><b>신제품 테스트</b> 생산 확인 · 안내 문구 정리</li>
+          <li><b>제품 영상</b> 신제품 안내 문구 정리</li>
+          <li><b>라벨·카탈로그</b> 제작 범위·일정 정리</li>
           <li><b>입점몰 원가 이슈</b> 회신 대기</li>
         </ul>
         <button type="button" class="cat-btn" data-cat="market">상세 보기 <span class="arw">→</span></button>
@@ -804,29 +805,30 @@
       <div class="cat inner">
         <div class="cat-head">
           <div class="cat-title"><span class="emoji">📋</span>내부업무</div>
-          <span class="cat-badge">월요일 확인</span>
+          <span class="cat-badge">화요일 확인</span>
         </div>
         <ul class="cat-list">
-          <li><b>세금계산서 2건</b> 회신 확인 (오늘)</li>
-          <li><b>입점몰 재계약</b> 상대 서명 확인 (12/15)</li>
-          <li><b>음원 서비스 백업</b> (12/31 14:00 전)</li>
-          <li><b>개인 계정·앱 보안 점검</b> (이번 주)</li>
+          <li><b>입점몰 재계약</b> 오늘 최종 체결 확인</li>
+          <li><b>재계약 내부 기안</b> 결재 상신 준비</li>
+          <li><b>세금계산서 2건</b> 발급 확인</li>
+          <li><b>성과조사</b> 12/21(월) 마감</li>
+          <li><b>음원 파일 백업</b> 1/13 만료 전</li>
         </ul>
         <button type="button" class="cat-btn" data-cat="inner">상세 보기 <span class="arw">→</span></button>
       </div>
     </div>
 
-    <div class="footer-note">대표님 비서실 · 기준 12.14 09:20</div>
+    <div class="footer-note">대표님 비서실 · 기준 12.15 09:25</div>
   </div>
 
   <!-- ── 일정 ── -->
   <div id="view-schedule" class="hidden">
     <div class="view-title">
       <h2>📅 오늘 일정</h2>
-      <span class="sub">12월 14일 월요일 · 정상 근무</span>
+      <span class="sub">12월 15일 화요일 · 평일 정상 근무</span>
     </div>
     <div class="card">
-      <h3>오늘 타임라인 <span class="tag">완료 4 · 예정 5 · 가동 1</span></h3>
+      <h3>오늘 타임라인 <span class="tag">완료 4 · 예정 6 · 가동 1</span></h3>
       <ul class="timeline">
         <li class="done">
           <div class="tl-time">00:04</div>
@@ -834,14 +836,6 @@
           <div class="tl-body">
             <div class="tl-title">야간 스토어 점검 <span class="st done">완료</span></div>
             <div class="tl-desc">새 톡톡 0건 · 새 리뷰 0건 · 밤사이 변동 없음</div>
-          </div>
-        </li>
-        <li class="done">
-          <div class="tl-time">08:57</div>
-          <div class="tl-dot"></div>
-          <div class="tl-body">
-            <div class="tl-title">설 프로모션 신청 경로 안내 <span class="st done">완료</span></div>
-            <div class="tl-desc">신청 메뉴 위치 · 제안서 양식과 제출 방식 정리</div>
           </div>
         </li>
         <li class="done">
@@ -853,43 +847,59 @@
           </div>
         </li>
         <li class="done">
-          <div class="tl-time">09:20</div>
+          <div class="tl-time">09:22</div>
           <div class="tl-dot"></div>
           <div class="tl-body">
-            <div class="tl-title">월요일 아침 브리핑 정리 <span class="st done">완료</span></div>
-            <div class="tl-desc">프로모션 마감·가격 원복·회신 확인 요약</div>
+            <div class="tl-title">설 기획전 안내문·신청서 확보 <span class="st done">완료</span></div>
+            <div class="tl-desc">마감 12/16 · 생산시설별 최대 3품목 · 신청서 양식 저장</div>
+          </div>
+        </li>
+        <li class="done">
+          <div class="tl-time">09:25</div>
+          <div class="tl-dot"></div>
+          <div class="tl-body">
+            <div class="tl-title">화요일 아침 브리핑 정리 <span class="st done">완료</span></div>
+            <div class="tl-desc">기획전 마감·회신 확인·성과조사 요약</div>
           </div>
         </li>
         <li class="wait">
-          <div class="tl-time">09:30</div>
+          <div class="tl-time">10:00</div>
           <div class="tl-dot"></div>
           <div class="tl-body">
-            <div class="tl-title">6종 세트 가격 원복 <span class="st wait">예정</span></div>
-            <div class="tl-desc">정상가·원가 확인 후 원복 · 확인받고 진행</div>
-          </div>
-        </li>
-        <li class="wait">
-          <div class="tl-time">14:00</div>
-          <div class="tl-dot"></div>
-          <div class="tl-body">
-            <div class="tl-title">설 프로모션 제안 마감 <span class="st wait">예정</span></div>
-            <div class="tl-desc">참여 결정 시 제안서 작성·제출 · 전 기간 참여 조건</div>
-          </div>
-        </li>
-        <li class="wait">
-          <div class="tl-time">오늘 중</div>
-          <div class="tl-dot"></div>
-          <div class="tl-body">
-            <div class="tl-title">세금계산서 발행 회신 확인 <span class="st wait">예정</span></div>
-            <div class="tl-desc">두 건 전달 완료 · 회신 없음 · 월요일 확인</div>
+            <div class="tl-title">카드뉴스 기획 회차 <span class="st wait">예정</span></div>
+            <div class="tl-desc">화·목·토 루틴 · 주제 3가지 제안</div>
           </div>
         </li>
         <li class="wait">
           <div class="tl-time">오늘 중</div>
           <div class="tl-dot"></div>
           <div class="tl-body">
-            <div class="tl-title">입점몰 재계약 전자서명 진행 확인 <span class="st wait">예정</span></div>
-            <div class="tl-desc">내 서명 완료 · 상대 서명 대기 · 12/15 최종 확인</div>
+            <div class="tl-title">입점몰 재계약 최종 체결 확인 <span class="st wait">예정</span></div>
+            <div class="tl-desc">내 서명 완료 · 상대 서명 확인 · 오늘 확인일</div>
+          </div>
+        </li>
+        <li class="wait">
+          <div class="tl-time">오늘 중</div>
+          <div class="tl-dot"></div>
+          <div class="tl-body">
+            <div class="tl-title">재계약 내부 기안 준비 <span class="st wait">예정</span></div>
+            <div class="tl-desc">체결 확인 후 결재 상신 서류 정리</div>
+          </div>
+        </li>
+        <li class="wait">
+          <div class="tl-time">오늘 중</div>
+          <div class="tl-dot"></div>
+          <div class="tl-body">
+            <div class="tl-title">설 명절 기획전 참여 여부 결정 <span class="st wait">예정</span></div>
+            <div class="tl-desc">내일 마감 · 품목 최대 3개 · 혜택 내용 정리</div>
+          </div>
+        </li>
+        <li class="wait">
+          <div class="tl-time">오늘 중</div>
+          <div class="tl-dot"></div>
+          <div class="tl-body">
+            <div class="tl-title">세금계산서 발급 확인 <span class="st wait">예정</span></div>
+            <div class="tl-desc">두 건 전달 완료 · 회신 없음 · 발급 여부 확인</div>
           </div>
         </li>
         <li class="wait">
@@ -922,22 +932,23 @@
 
     <div class="card">
       <h3>남은 일정 <span class="tag amber">예정</span></h3>
-      <div class="week-row"><span class="k">12.14 (월) 오늘</span><span class="v">09:30 6종 세트 가격 원복 · 14:00 설 프로모션 제안 마감</span></div>
-      <div class="week-row"><span class="k">12.15 (화)</span><span class="v">10:00 카드뉴스 기획 · 입점몰 재계약 최종 체결 확인</span></div>
-      <div class="week-row"><span class="k">12.16 (수)</span><span class="v">입점몰 재계약 기간 종료 · 제출 서류 마무리</span></div>
+      <div class="week-row"><span class="k">12.15 (화) 오늘</span><span class="v">10:00 카드뉴스 기획 · 입점몰 재계약 최종 체결 확인</span></div>
+      <div class="week-row"><span class="k">12.16 (수)</span><span class="v">설 명절 기획전 신청 마감 · 입점몰 재계약 기간 종료</span></div>
+      <div class="week-row"><span class="k">12.21 (월)</span><span class="v">구매상담회 성과조사 제출 마감</span></div>
       <div class="week-row"><span class="k">12.31 (목)</span><span class="v">음원 서비스 종료 · 앱 재생목록 백업 14:00 전</span></div>
+      <div class="week-row"><span class="k">01.13 (수)</span><span class="v">음원 대용량 파일 보관 만료 · 그 전에 내려받기</span></div>
     </div>
-    <div class="footer-note">기준 12.14 09:20 · 시각은 모두 한국 시간</div>
+    <div class="footer-note">기준 12.15 09:25 · 시각은 모두 한국 시간</div>
   </div>
 
   <!-- ── 체크 ── -->
   <div id="view-check" class="hidden">
     <div class="view-title">
       <h2>✅ 오늘 체크</h2>
-      <span class="sub" id="checkSummary">3 / 15</span>
+      <span class="sub" id="checkSummary">3 / 16</span>
     </div>
     <div class="card">
-      <h3>오늘 업무 <span class="tag" id="dailyTag">3 / 11</span></h3>
+      <h3>오늘 업무 <span class="tag" id="dailyTag">3 / 12</span></h3>
       <div class="progress"><i id="dailyBar"></i></div>
       <div id="dailyList"></div>
       <button type="button" class="reset-btn" id="resetBtn">오늘 체크 초기화</button>
@@ -976,29 +987,29 @@
 
 <script>
 /* 빌드 버전: index.html을 고쳐 올릴 때 version.json과 이 값을 같은 값으로 올려 주세요 */
-const APP_VERSION = "v20261214-1";
+const APP_VERSION = "v20261215-1";
 
 /* ── 카테고리 상세 내용 (모두 비식별 일반 업무 표현) ── */
 const CATS = {
   store: {
     title: "🛍️ 스마트스토어",
-    sub: "09:05 점검 새 톡톡 0건 · 미답글 리뷰 0건 · 기준 12.14 09:20",
+    sub: "09:05 점검 새 톡톡 0건 · 미답글 리뷰 0건 · 기준 12.15 09:25",
     rows: [
       ["톡톡·Q&A", "00:04부터 09:05까지 점검했고 새 문의는 0건이에요. 지난 답변 건까지 대기 중인 문의가 없습니다."],
-      ["주문·배송", "월요일 아침 주문·배송 알림을 확인하고 있어요. 다시 볼 주문이 생기면 바로 알려 드립니다."],
+      ["주문·배송", "화요일 아침 주문·배송 알림을 확인하고 있어요. 다시 볼 주문이 생기면 바로 알려 드립니다."],
       ["새 리뷰", "밤사이 새로 올라온 리뷰는 없었고, 미답글도 0건이에요."],
-      ["설 프로모션", "설 연휴 프로모션 제안 마감이 오늘 14:00이에요. 행사는 1/11~2/3 24일 전 기간 참여가 필수 조건입니다. 일반 프로모션은 프로모션 관리의 참여형 프로모션 신청에서 하지만, 이 건은 공지에서 제안서 양식을 받아 별도 폼으로 내야 해요. 참여하실지 정해 주시면 제안서 초안을 바로 채워 드릴게요."],
-      ["가격 원복", "6종 세트 판매가를 오늘 09:30에 원래 가격으로 되돌릴 예정이에요. 원복 전에 정상가와 원가를 한 번 더 확인하고, 가격은 확인받은 뒤에 바꿉니다."],
+      ["설 명절 기획전", "설 명절 특별 기획전 참여 신청이 내일(12/16) 마감이에요. 생산시설별로 최대 3개 품목까지 낼 수 있고, 행사는 1/18~2/3 약 2주 동안 오프라인 행사장과 온라인 기획전 카테고리에서 함께 진행돼요. 신청서에는 상품명·구성·인증 현황·매입단가·일반판매가·최종판매가·배송비·주문마감일·추가 혜택을 적어야 하고, 판매가는 지난 행사와 같은 기준으로 맞추면 됩니다."],
+      ["기획전 준비", "안내문과 신청서 양식은 이미 받아 뒀어요. 참여하실지와 품목 3개, 추가 혜택만 정해 주시면 신청서를 바로 채워 드릴게요."],
       ["모니터링", "문의·리뷰를 30분마다 점검하고 있어요. 새 건이 들어오면 바로 알려 드립니다."]
     ]
   },
   insta: {
     title: "📸 인스타",
-    sub: "다음 기획 12/15(화) 10:00 · 기준 12.14 09:20",
+    sub: "오늘 10:00 기획 회차 · 기준 12.15 09:25",
     rows: [
       ["게시물", "최근 올린 레시피 카드뉴스 5장은 정상 업로드됐고, 지금은 반응과 저장 수를 보고 있어요."],
-      ["주제 제안", "지난 회차에 주제 후보 3가지를 올려 두고 선택을 기다리고 있어요. 하나 고르시면 바로 제작에 들어갈게요."],
-      ["기획 루틴", "카드뉴스 기획은 화·목·토 루틴이라 다음 회차는 12/15(화) 10:00이에요. 오늘은 기획 회차가 아닙니다."],
+      ["주제 제안", "이번 회차에 올릴 주제 후보 3가지를 정리해 두고 선택을 기다리고 있어요. 하나 고르시면 바로 제작에 들어갈게요."],
+      ["기획 루틴", "카드뉴스 기획은 화·목·토 루틴이라 오늘 10:00이 이번 주 첫 회차예요. 오늘 안에 주제만 정해 두시면 제작은 제가 합니다."],
       ["결과보고", "체험단·지원사업 결과보고에 들어갈 게시물 지표와 제출 서류를 점검하고 있어요."],
       ["콘텐츠 기준", "실제 제품 사진을 첫 장에 넣고, 사회적기업 문구는 꼭 포함합니다. 볼드는 과하게 굵히지 않습니다."],
       ["해시태그", "집밥·집반찬·요리 콘텐츠에 닿도록 주제에 맞춰 구성합니다."]
@@ -1006,29 +1017,29 @@ const CATS = {
   },
   market: {
     title: "📣 마케팅",
-    sub: "도매 공급가 후속 회신 대기 · 기준 12.14 09:20",
+    sub: "도매 공급가·제품 영상 후속 회신 대기 · 기준 12.15 09:25",
     rows: [
       ["B2B 도매", "B2B 도매 문의처와 5kg 맞춤 구성(상시 생산 4종 중심, 나머지 2종 소량)으로 정리해 두었고, 내부 결재가 끝나면 최종 공급가를 회신할 차례예요. 오늘 결재 결과를 확인하고 회신 문구를 올려 드릴게요."],
-      ["신제품 테스트", "파트너사가 요청한 신제품 소량 테스트는 생산 가능하다고 확인했어요. 제품 영상과 함께 보낼 안내 문구를 정리해 두면 회신에 바로 쓸 수 있습니다."],
+      ["제품 영상", "파트너사가 요청한 신제품 소량 테스트는 생산 가능하다고 확인했어요. 제품 영상과 함께 보낼 안내 문구를 정리해 두면 회신에 바로 쓸 수 있습니다."],
+      ["라벨·카탈로그", "제품 라벨 스티커와 팜플릿·카탈로그를 다시 만들 계획이에요. 재제작 범위와 인쇄 일정, 쓸 수 있는 지원사업을 함께 보고 있어요."],
       ["입점몰 원가 이슈", "외부 입점몰에서 판매가가 낮게 노출되면 가격 질서가 흔들려 거래처와 진행이 어려워집니다. 관련 설명 회신을 보내 두고 답을 기다리고 있어요."],
-      ["입점몰 협의", "입점몰과는 가격·공급 조건 협의를 이어 가고 있고, 재계약 최종 체결만 남았어요. 확정되면 바로 정리해 드립니다."],
-      ["가격 관리", "오늘 09:30 6종 세트 가격 원복 일정도 같이 보고 있어요. 원복 뒤 정상가 노출을 한 번 더 확인합니다."],
+      ["입점몰 협의", "입점몰과는 가격·공급 조건 협의를 이어 가고 있고, 재계약 최종 체결만 남았어요. 오늘 서명 확인 뒤 결재 상신까지 챙길게요."],
       ["인플루언서", "협찬 제품을 홍보한 게시물에만 반응하고, 행사·여행 게시물은 건드리지 않습니다."]
     ]
   },
   inner: {
     title: "📋 내부업무",
-    sub: "입점몰 재계약 서명·회신 확인 · 기준 12.14 09:20",
+    sub: "재계약 체결·기안·세금계산서 확인 · 기준 12.15 09:25",
     rows: [
-      ["입점몰 재계약", "재계약 서류 6종 전자서명을 마쳤고, 반대편 서명을 기다리며 최종 체결만 남았습니다. 오늘 서명 진행 상황을 확인하고, 재계약 기간(12/8~12/16) 마감 전에 12/15(화) 한 번 더 확인합니다."],
-      ["11월 정산 세금계산서", "11월 정산 관련 세금계산서 두 건은 모두 전달해 두었고, 회신이 아직 없어요. 오늘 처리 여부를 확인해 알려 드리겠습니다."],
-      ["6종 세트 가격 원복", "오늘 09:30에 판매가를 원래 가격으로 되돌립니다. 정상가와 원가를 확인한 뒤 진행하고, 가격 변경은 확인받고 합니다."],
-      ["개인 계정·앱 보안 점검", "비밀번호 유출 안내가 와 있어서, 같은 비밀번호를 쓰는 사이트는 모두 바꾸고 연결된 외부 앱 권한도 한 번 확인하시는 게 좋아요. 제가 확인 목록을 정리해 드릴 수 있습니다."],
+      ["입점몰 재계약", "재계약 서류 6종 전자서명을 마쳤고, 반대편 서명만 남았습니다. 오늘이 최종 확인일이라 상대 서명이 끝났는지 보시고, 재계약 기간(12/8~12/16) 안에 마무리해야 해요."],
+      ["재계약 내부 기안", "체결이 확인되면 사내 결재를 올려야 해요. 결재에 필요한 서류와 기안 문구를 정리해 두어서, 바로 상신하실 수 있게 준비해 둘게요."],
+      ["11월 정산 세금계산서", "11월 정산 관련 세금계산서 두 건은 모두 전달해 두었고, 회신이 아직 없어요. 발급이 됐는지 오늘 확인해 알려 드리겠습니다."],
+      ["성과조사", "7월 구매상담회 참여기업 최종 성과조사 안내가 왔어요. 중간조사에 참여했더라도 다시 써야 하고, 12/21(월)까지 조사서를 내야 합니다."],
+      ["음원 파일 백업", "작업용 음원 대용량 파일이 계속 오고 있어요. 링크에 걸린 보관 기한이 1/13까지라, 그전에 내려받아 한곳에 모아 둘게요."],
       ["음원 서비스 종료", "음원 서비스가 12/31(목)에 끝나요. 앱에서 듣던 재생목록 백업은 12/31 14:00 전까지 앱에서만 가능하고, 구매한 음원도 그전에 다른 기기로 옮겨 두셔야 합니다."],
-      ["도매 결재", "B2B 5kg 구성 결재 결과를 기다리고 있어요. 결재가 끝나면 공급가 회신 문구를 바로 올려 드립니다."],
+      ["개인 계정·앱 보안 점검", "비밀번호 유출 안내가 와 있어서, 같은 비밀번호를 쓰는 사이트는 모두 바꾸고 연결된 외부 앱 권한도 한 번 확인하시는 게 좋아요. 제가 확인 목록을 정리해 드릴 수 있습니다."],
       ["업무보고", "이번 주 처리한 일을 '주요 업무'와 '업무 내용'으로 나눠 정리해 두었어요. 오늘 17:45에 초안을 올려 드립니다."],
-      ["지원사업", "인플루언서 마케팅 지원사업 결과보고를 이번 주 안에 정리해 제출해야 합니다."],
-      ["비서실", "비서실 화면을 12월 14일 09:20 기준으로 새로 정리했습니다."]
+      ["비서실", "비서실 화면을 12월 15일 09:25 기준으로 새로 정리했습니다."]
     ]
   }
 };
@@ -1064,7 +1075,7 @@ function openSheet(key) {
   sheetSub.textContent = d.sub;
   sheetBody.innerHTML = d.rows.map(r =>
     '<div class="d-row"><div class="lab">' + r[0] + '</div><div class="val">' + r[1] + '</div></div>'
-  ).join("") + '<div class="d-note">기준 12.14 09:20 · 문의는 채팅으로 바로 말씀해 주세요</div>';
+  ).join("") + '<div class="d-note">기준 12.15 09:25 · 문의는 채팅으로 바로 말씀해 주세요</div>';
   backdrop.classList.add("show");
   sheet.classList.add("show");
   document.body.classList.add("sheet-open");
@@ -1088,26 +1099,27 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheet()
    checked === true  → 오늘 한일 (상단 KPI · 히어로 말풍선 · 시트에 함께 반영)
    checked === false → 오늘 할 일 */
 const CHECK_KEY = "secretary_check_v1";
-const TODAY = "2026-12-14";
+const TODAY = "2026-12-15";
 
-/* 기본 세팅: 오늘 이미 끝낸 일 3건(체크됨) + 아직 할 일 8건 */
+/* 기본 세팅: 오늘 이미 끝낸 일 3건(체크됨) + 아직 할 일 9건 */
 const TODAY_ITEMS = [
   { id: "t1", text: "스마트스토어 야간·오전 점검", meta: "00:04·09:05 기준 · 새 톡톡 0건 · 새 리뷰 0건", done: true },
-  { id: "t2", text: "월요일 아침 브리핑 확인", meta: "09:20 · 프로모션 마감·가격 원복·회신 확인", done: true },
-  { id: "t3", text: "설 프로모션 신청 경로 안내", meta: "08:57 · 신청 메뉴 위치·제안서 제출 방식", done: true },
-  { id: "t4", text: "설 프로모션 참여 여부 결정", meta: "제안 마감 오늘 14:00 · 전 기간 참여 필수", done: false },
-  { id: "t5", text: "6종 세트 가격 원복 확인", meta: "오늘 09:30 · 정상가·원가 확인 후 원복", done: false },
-  { id: "t6", text: "세금계산서 발행 회신 확인", meta: "두 건 전달 완료 · 회신 없음 · 오늘 확인", done: false },
-  { id: "t7", text: "입점몰 재계약 전자서명 진행 확인", meta: "내 서명 완료 · 상대 서명 대기 · 12/15 최종 확인", done: false },
-  { id: "t8", text: "도매 공급가 후속 회신 확인", meta: "5kg 구성 결재 후 · 상시 생산 4종 + 소량 2종", done: false },
-  { id: "t9", text: "신제품 테스트 생산·영상 안내", meta: "소량 테스트 생산 확인 · 안내 문구 정리", done: false },
-  { id: "t10", text: "개인 계정·앱 보안 점검", meta: "비밀번호 변경 · 연결된 외부 앱 권한 확인", done: false },
-  { id: "t11", text: "음원 서비스 재생목록 백업", meta: "12/31(목) 14:00 전 · 앱에서만 백업 가능", done: false }
+  { id: "t2", text: "화요일 아침 브리핑 확인", meta: "09:25 · 기획전 마감·회신·성과조사 정리", done: true },
+  { id: "t3", text: "설 기획전 안내문·신청서 확보", meta: "09:22 · 마감 12/16 · 품목 최대 3개", done: true },
+  { id: "t4", text: "설 명절 기획전 참여 여부·품목 결정", meta: "마감 12/16(수) · 품목 3개까지", done: false },
+  { id: "t5", text: "입점몰 재계약 전자서명 최종 확인", meta: "오늘 확인일 · 내 서명 완료 · 상대 서명 확인", done: false },
+  { id: "t6", text: "재계약 내부 기안 준비", meta: "체결 확인 후 결재 상신 서류 정리", done: false },
+  { id: "t7", text: "세금계산서 발급 확인", meta: "두 건 전달 완료 · 회신 없음 · 오늘 확인", done: false },
+  { id: "t8", text: "성과조사 참여·제출", meta: "12/21(월) 마감 · 조사서 링크 제출", done: false },
+  { id: "t9", text: "보컬 음원 대용량 파일 백업", meta: "1/13 만료 전 · 78MB 1건 추가", done: false },
+  { id: "t10", text: "거래처 공급가 협의 후속 회신 확인", meta: "5kg 구성 결재 후 · 상시 생산 4종 + 소량 2종", done: false },
+  { id: "t11", text: "제품 영상·안내 문구 정리", meta: "신제품 소량 테스트 회신용", done: false },
+  { id: "t12", text: "라벨·카탈로그 제작 범위 정리", meta: "스티커·팜플릿 재제작 · 인쇄 일정", done: false }
 ];
 const WEEKLY = [
-  { id: "w1", text: "카드뉴스 기획 3회 참여", meta: "화·목·토 루틴 · 다음 회차 12/15(화) 10:00" },
-  { id: "w2", text: "설 프로모션 참여 여부 결정", meta: "제안 마감 12/14(월) 14:00" },
-  { id: "w3", text: "입점몰 재계약 최종 체결", meta: "12/15(화) 확인" },
+  { id: "w1", text: "카드뉴스 기획 3회 참여", meta: "화·목·토 루틴 · 오늘 12/15(화) 10:00" },
+  { id: "w2", text: "설 명절 기획전 신청 마감", meta: "12/16(수) · 참여 품목 3개까지" },
+  { id: "w3", text: "입점몰 재계약 최종 체결", meta: "오늘 12/15(화) 확인 · 기간 12/16 종료" },
   { id: "w4", text: "개인 계정·앱 보안 점검", meta: "이번 주 안 · 비밀번호·연결 앱 확인" }
 ];
 let taskMode = null; // "todo" | "done" — 시트에 열려 있는 목록
